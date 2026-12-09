@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21 小工具：珍宝性价比 · 口粮估算 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="小工具：珍宝性价比 · 口粮估算 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="c21">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="c21"><span class="n">21</span>小工具：珍宝性价比 · 口粮估算</h1>
+<div class="lead">两个随手可用的计算器。第一个回答「这堆珍宝现在投进去划不划算」，第二个回答「我的粮还能撑几天」。所有数字都能自己改，改完立刻出结果。</div>
+
+<div class="tool" id="toolGem">
+  <h3>🧮 珍宝兑换性价比</h3>
+  <p style="font-size:13.2px;color:var(--ink3);margin-top:0">填每种材料的「点数」和「预计回礼价值」，工具会排出谁最值得投。点数与价值都是你自己的估价（游戏里没有官方点数表），默认值只是示例。</p>
+  <div class="field">
+    <div><label>通用每组点数（材料消耗）</label><input id="gCost" type="number" min="0" step="1" value="30"></div>
+    <div><label>想优先补哪类（只影响你自己填的价值）</label>
+      <select id="gPref">
+        <option value="none">只是参考，不自动加权</option>
+        <option value="growth">我更缺成长道具（薄荷 / 洗点果 / 进化道具）</option>
+        <option value="battle">我更缺战斗携带物（讲究 / 宝珠 / 树果）</option>
+        <option value="dex">我更缺学习器</option>
+      </select>
+    </div>
+  </div>
+  <div class="rows" id="gemRows"></div>
+  <div class="bench"><button class="btn ghost" id="gemAdd">＋ 加一种材料</button><button class="btn" id="gemCalc">算一算</button></div>
+  <div class="out" id="gemOut">按「算一算」开始。</div>
+  <h3 style="margin-top:16px">🎯 单件命中概率（想赌某一件时用）</h3>
+  <div class="field">
+    <div><label>当前奖池件数</label><input id="pPool" type="number" min="1" step="1" value="270"></div>
+    <div><label>目标件在池里的份数</label><input id="pWant" type="number" min="1" step="1" value="1"></div>
+  </div>
+  <div class="out" id="probOut"></div>
+</div>
+
+<div class="tool" id="toolFood">
+  <h3>🍚 口粮天数估算</h3>
+  <div class="field">
+    <div><label>在营伙伴数量</label><input id="fN" type="number" min="1" step="1" value="12"></div>
+    <div><label>每人每天消耗（份）</label><input id="fR" type="number" min="0.1" step="0.1" value="1"></div>
+    <div><label>当前食物库存（份）</label><input id="fS" type="number" min="0" step="1" value="36"></div>
+    <div><label>安全线（天）</label><input id="fL" type="number" min="0.5" step="0.5" value="1.5"></div>
+  </div>
+  <div class="out" id="foodOut"></div>
+</div>
+
+<h2>怎么用这两个工具</h2>
+<ul>
+<li><strong>性价比</strong>：性价比 = 回礼价值 ÷ 材料点数。<b>大于 1</b> 才值得投；两个都 &gt;1 时，优先投性价比高的，也要看每周能拿到多少组。</li>
+<li><strong>净收益</strong>：等于组数 ×（回礼价值 − 点数）。组数是「这周你能弄到多少组这种材料」，用来判断长期收益。</li>
+<li><strong>命中概率</strong>：每组给一件，目标件在池里占 1 份、池共 270 件时，每组命中约 0.37%，期望约 270 组才出一件。所以除非是「未拥有优先」能帮你，硬赌某一件通常不划算。</li>
+<li><strong>口粮</strong>：可撑天数 = 库存 ÷（人数 × 每人每天）。低于安全线就该派人去采、去割、去晒。</li>
+</ul>
+<div class="note">所有价值标准都是主观的：你不用管别人怎么定价，按自己缺什么调高对应权重就行。工具的默认值只用来演示怎么算。</div>
+<div class="chapnav"><a href="c20.html">← 20 下载与流畅度</a><a href="x1.html">专题 存档 × 时间 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>

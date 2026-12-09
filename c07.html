@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 生存与口粮 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="生存与口粮 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="c07">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="c07"><span class="n">07</span>生存与口粮</h1>
+<div class="lead">经营的核心指标就三个：备粮天数、燃料天数、净水备水。备粮低于 1.5 天开始补，低于 1.0 天是警报线。</div>
+
+<h2>按需耕作的阈值</h2>
+<div class="tw"><table>
+<thead><tr><th>状态</th><th class="num">口粮天数</th><th>会发生什么</th></tr></thead>
+<tbody>
+<tr><td>暂缓收割</td><td class="num">高于 2.2 天</td><td>不割田，把人力让给别的活</td></tr>
+<tr><td>恢复收割</td><td class="num">低于 1.5 天</td><td>自动重新开割</td></tr>
+<tr><td>春夏常规补粮</td><td class="num">1.5 天</td><td>常规补粮线</td></tr>
+<tr><td>紧急采收与临期预警</td><td class="num">1.0 天（冬季 1.5 天）</td><td>提前出门采粮，不会拖到 0.5 天才动</td></tr>
+</tbody></table></div>
+<p>大营地的散落缓冲会随人数自动扩容；一片农田要清理完才开工，仓储区里已经空出来的格子可以先拿去用。</p>
+
+<h2>食物怎么分工</h2>
+<div class="tw"><table>
+<thead><tr><th>类型</th><th>主要作用</th><th>什么时候用</th></tr></thead>
+<tbody>
+<tr><td>咖喱</td><td>抵御寒暑</td><td>极端天气前的主力口粮</td></tr>
+<tr><td>三明治</td><td>耐饿，饱食掉得慢</td><td>长班、远征前</td></tr>
+<tr><td>调味树果餐</td><td>缓解压力</td><td>心情低、想触发灵光一闪</td></tr>
+<tr><td>树果汁</td><td>回血</td><td>营地与远征都至少回 30 点生命</td></tr>
+</tbody></table></div>
+<p>食物清单能按熟食、干粮、原料、属性、洗点树果一键勾选；临期食物按「临期、较快、尚可」三档色阶预警，可以一键优先晒干保鲜。厨师只提升本批新餐的品质，箱子搬迁时掉在地上的餐食品质也会保留。</p>
+
+<h3>食材从哪来</h3>
+<div class="tw"><table>
+<thead><tr><th>食材</th><th>来源</th><th>典型用途</th></tr></thead>
+<tbody>
+<tr><td>谷物、蔬菜</td><td>农田（按需耕作自动收割）</td><td>主食、干粮</td></tr>
+<tr><td>树果</td><td>果丛采集、树果蜂巢、花期事件</td><td>果汁、树果餐、洗点与抗性树果</td></tr>
+<tr><td>奶、蜜</td><td>牧场奶棚、树果蜂巢</td><td>料理加分项，提高餐食品质</td></tr>
+<tr><td>草药</td><td>野外采集（采空会重生）</td><td>伤药、外敷药草、活力块</td></tr>
+<tr><td>鱼</td><td>水边钓鱼</td><td>料理，受「甘霖」光环加成</td></tr>
+<tr><td>柴火 / 木炭</td><td>伐木与烧制</td><td>火盆、照明灯、发电机燃料</td></tr>
+</tbody></table></div>
+
+<h2>库存与清洁</h2>
+<ul>
+<li>工作总控顶部常驻四格战况仪：备粮、燃料、净水，加在营伙伴与待办数，支持原地微调与快捷预设。</li>
+<li>物资总表有上百种到近八百种条目，采用按需绘制，打开不卡。</li>
+<li>石板与石砖地板防污；墙根污渍会自动清；搬运岗闲时会扫室内地面，悬停提示与房间页都有「需打扫」提醒。</li>
+<li>搬运与打扫可以穿过箱子、食物架与建筑下方，处理散料和污渍；露天箱架下的污渍会被风雨自然冲掉。</li>
+</ul>
+
+<h2>资源会自己长回来</h2>
+<p>岛上稀少的野生资源会在合适空地或水边重生；野外事件新增的树木与矿脉会避开已经围好的房间；草药采空与果丛移栽会即时刷新；采集与掉落物优先落在附近空地，不会压在建筑底下。</p>
+<div class="chapnav"><a href="c06.html">← 06 伙伴</a><a href="c08.html">08 电力与工业 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

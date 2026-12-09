@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 下载、流畅度与省电 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="下载、流畅度与省电 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="c20">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="c20"><span class="n">20</span>下载、流畅度与省电</h1>
+<div class="lead">第一次打开只需要下 13.5 MB 就能进营地，剩下的物种、道馆、音乐都是你真正用到时才下载，下过就缓存在本地，下次点开基本秒进。</div>
+
+<h2>下载是怎么安排的</h2>
+<ul>
+<li><strong>首包约 13.5 MB</strong>：只放启动必需的东西，进去就能开始玩。</li>
+<li><strong>完整游戏约 58 MB</strong>：其他内容（大量物种动画、道馆场地、背景音乐）拆成很多小份，用到了才拉。</li>
+<li><strong>缓存复用</strong>：下载过的内容长期留在浏览器缓存里，第二次打开几乎不用等。</li>
+<li><strong>小版本更新只下差异</strong>：几百 KB 就能升完，不用整包重下，存档也自动继承。</li>
+<li><strong>下载有兜底</strong>：某一段卡住会自动换线路、重试；实在下不动会提示，而不是一直转圈。</li>
+</ul>
+
+<h2>为什么不能下载下来离线玩</h2>
+<div class="note">启动时会先做一次环境校验，需要当场拿到服务器的通行凭证，凭证对不上就不继续加载。所以内容能缓存、能加速，但把游戏整个扒下来离线跑是走不通的。这不是限制你，是作者防搬运的手段。</div>
+
+<h2>实机性能（官方实测数据）</h2>
+<div class="tw"><table>
+<thead><tr><th>场景</th><th>优化了什么</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>大营地渲染</td><td>画面缓存池、农田与天气合并绘制、增量更新</td><td>绘制调用下降约 70.6%，空闲时不再反复重绘</td></tr>
+<tr><td>第 121–376 天开满箱</td><td>按需绘制 + 只画屏幕内的</td><td>550–970 毫秒降到 45–50 毫秒</td></tr>
+<tr><td>376 天大营地三倍速</td><td>单帧模拟预算 + 增量索引</td><td>帧率提升 56.7%，单帧模拟耗时下降 62.9%</td></tr>
+<tr><td>2000+ 建筑守岛战</td><td>目标复用、思考错峰、寻路剪枝</td><td>模拟耗时下降 45%，长卡顿下降 60%</td></tr>
+<tr><td>首次打开</td><td>按需下载 + 高压缩 + 差量更新</td><td>约 14.6 MB 降到 13.2 MB（对外口径 13.5 MB）</td></tr>
+<tr><td>首次进道馆</td><td>对战资源瘦身、立绘按需加载</td><td>1.47 MB 降到 552 KB，开打更顺</td></tr>
+<tr><td>高分屏</td><td>界面渲染倍率上限提到 2 倍</td><td>Retina 与 2K 屏字体不再发糊</td></tr>
+</tbody></table></div>
+
+<h2>手机上的省电与省内存</h2>
+<ul>
+<li>打开全屏管理页时，后台被遮住的地图会暂停绘制，视野外的部分直接不画，明显降温和省电。</li>
+<li>关掉道馆或天梯后，对战资源会在桌面保留约 3 分钟、手机约 1.5 分钟，再释放；反复进出不会重复下载。</li>
+<li>手机端在非省流网络下会在空闲时预热约 550 KB 的道馆核心资源，但不会预载大批图鉴资源。</li>
+<li>切换后台或锁屏时会先做一次急救保存，再释放内存。</li>
+</ul>
+
+<h2>几个实用建议</h2>
+<ol>
+<li><strong>用系统浏览器，别用微信 / QQ 内置浏览器</strong>：内置浏览器更容易被系统回收，本地保存没那么稳。</li>
+<li><strong>横屏玩</strong>：手机横屏是专门重做过的双栏布局，实景视野能到 87%–90%。</li>
+<li><strong>三倍速留给日常</strong>：守岛战、道馆战建议回一倍速，看清走位与招式。</li>
+<li><strong>换设备前先备一份</strong>：菜单里生成十位换机码，或直接导出存档文件。</li>
+</ol>
+<div class="chapnav"><a href="c19.html">← 19 存档与换机</a><a href="c21.html">21 小工具 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

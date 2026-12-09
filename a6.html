@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附F 概率总表 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="概率总表 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="a6">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="a6"><span class="n">附F</span>概率总表：所有能找到的「率」都在这一页</h1>
+<div class="lead">这页只做一件事：把官方写明的概率、机制里的随机结构、以及<b>官方没公布的部分</b>分区列清楚。凡是没数字的，这里就不给数字——网上那些「1/4096」「5% 闪光」都是别的游戏的值，别套过来。</div>
+
+<h2>一、官方写明数值的概率</h2>
+<div class="tw"><table>
+<thead><tr><th>项目</th><th class="num">概率 / 阈值</th><th>说明与出处</th></tr></thead>
+<tbody>
+<tr><td>唱歌（催眠）</td><td class="num">55%</td><td rowspan="6">野外实时对战的催眠类招式触发率，官方为缓解"无限连睡"专门调整过一轮</td></tr>
+<tr><td>催眠术</td><td class="num">60%</td></tr>
+<tr><td>暗黑洞</td><td class="num">70%</td></tr>
+<tr><td>催眠粉 / 恶魔之吻</td><td class="num">75%</td></tr>
+<tr><td>哈欠</td><td class="num">80%</td></tr>
+<tr><td>蘑菇孢子</td><td class="num">95%</td></tr>
+<tr><td>营救线索</td><td class="num">30% / 天</td><td>伙伴被带走后的<b>第 2–5 天</b>，每天 30% 机会收到押送线索；四天都没消息就错失这次营救</td></tr>
+<tr><td>野生等级追平</td><td class="num">5%</td><td>在营伙伴平均等级 ≥ 40 后，新来的普通远野有 5% 概率接近营地平均等级；近营与主动侦察沿用原等级范围</td></tr>
+</tbody></table></div>
+
+<h2>二、有确定结构、但结果是随机的机制</h2>
+<div class="tw"><table>
+<thead><tr><th>机制</th><th>确定的部分</th><th>随机的部分</th></tr></thead>
+<tbody>
+<tr><td>试炼塔海克斯</td><td>共 30 张；开局与每 10 层各一次；固定 3 选 1；同轮三张严格同阶；每张卡每轮可独立刷新 1 次；棱彩每局最多 2 张且不重复</td><td>抽到哪个稀有度、哪三张</td></tr>
+<tr><td>闪光幸运</td><td>初始队每 1 只闪光就提高高阶回合概率，并有几率整轮升阶</td><td>具体提升幅度未公布</td></tr>
+<tr><td>工坊回礼</td><td>三档需求 基础 8 / 进阶 16 / 稀有 28 点；单批最多 50 组；每组三选一；未拥有优先；连抽按本批动态累计</td><td>三件里出什么</td></tr>
+<tr><td>深井采掘机</td><td>三模式等值：2 矿 2 石 / 6 石 / 3 矿；稀有矿概率<b>不随模式变化</b></td><td>是否掉稀有矿</td></tr>
+<tr><td>试炼塔层间</td><td>每 5 层营火满血满 PP；奇数 5 层触发 6 种奇遇之一；每 10 层生态路线 2 选 1；战胜非劲敌层可零费收编（原 3 席 + 收编 3 席）</td><td>奇遇与路线内容</td></tr>
+<tr><td>反派袭击</td><td>首次在开营满 3 天后；之后通常 3–4 天一次；强度平滑线性成长</td><td>来袭阵容与等级</td></tr>
+<tr><td>天气事件</td><td>暴雪 / 冰雹 / 雷暴 / 热浪 / 沙暴期间到期的机会<b>100% 保留</b>；天气转好且营地安全时重新出现</td><td>何时转好</td></tr>
+<tr><td>稀有访客落点</td><td>优先落在营地附近；没有可达空地时逐圈向外找</td><td>落到哪一格</td></tr>
+<tr><td>神兽来访</td><td>来访池由"已拥有"决定：持有闪光则该种不再来；已收普通色仍可遇闪光；盒中与合体都算已拥有；日月双神闪光集齐后小星云停止来访</td><td>具体来哪一只（在剩余池里）</td></tr>
+</tbody></table></div>
+
+<h2>三、只有定性描述（官方原话，没有数字）</h2>
+<div class="tw"><table>
+<thead><tr><th>机制</th><th>官方措辞</th></tr></thead>
+<tbody>
+<tr><td>属性吸引装置</td><td>开启水 / 草 / 电 / 火偏好后「<b>显著提高</b>对应属性宝可梦前来造访的几率」，同时保留随机邂逅</td></tr>
+<tr><td>闪光幸运</td><td>「提高高阶回合概率并有<b>几率</b>触发整轮升阶」</td></tr>
+<tr><td>营地特质触发</td><td>图鉴第三页签写明了触发条件与数值，但未公开每个特质在随机事件里的权重</td></tr>
+<tr><td>野外名录</td><td>游戏内会显示「当前营地的<b>实际出现概率</b>」——以你营地界面上的数字为准</td></tr>
+</tbody></table></div>
+
+<h2>四、官方从未公布的部分（别信网传）</h2>
+<div class="tw"><table>
+<thead><tr><th>项目</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>野生闪光出现率</td><td rowspan="6">没有任何官方数字。游戏把数值放在运行环境里算，公开资料、更新档案、官网都没有写过具体值；本手册不给猜测值</td></tr>
+<tr><td>闪光传说访客出现率</td></tr>
+<tr><td>访客种类权重（谁更容易来）</td></tr>
+<tr><td>工坊奖池各档具体权重</td></tr>
+<tr><td>稀有矿掉落率</td></tr>
+<tr><td>伙伴的性格 / 个体值 / 特质分布</td></tr>
+<tr><td>天气切换概率</td><td>只知道共 12 种天气与各自效果，未公布切换权重</td></tr>
+<tr><td>袭击敌方阵容构成</td><td>只知道强度随天数线性增长，未公布具体配比</td></tr>
+</tbody></table></div>
+
+<h2>五、不是概率、但决定成败的硬阈值</h2>
+<div class="tw"><table>
+<thead><tr><th>项目</th><th class="num">阈值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>伙伴撤离线</td><td class="num">生命 35%</td><td>出击伙伴体力不支或生命降到 35% 会撤离、本波休整；被带离的伙伴仍有机会留下寻回线索</td></tr>
+<tr><td>试炼塔每日次数</td><td class="num">3 次</td><td>通关第 5 层才扣；跨天续打不扣</td></tr>
+<tr><td>天梯时段</td><td class="num">20:00–00:00</td><td>00:10 前已开局可走完；每晚 6 场奖币</td></tr>
+<tr><td>守擂日净掉分</td><td class="num">封顶 15</td><td>胜 +5 / 常规负 −5 / 被跨段 −2</td></tr>
+<tr><td>跨段挑战上限</td><td class="num">2 次/日</td><td>跨段胜 +12 或 +8，负 −16</td></tr>
+<tr><td>畏缩免疫窗口</td><td class="num">2.6 秒</td><td>击掌奇袭仅首击致畏缩，之后进入免疫</td></tr>
+<tr><td>四天王便当回复</td><td class="num">12%</td><td>联盟便当可给至多两位伙伴各回 12% 生命</td></tr>
+</tbody></table></div>
+
+<div class="tool">
+  <div class="th">🎲 概率小算盘 <span>连乘 / 至少一次</span></div>
+  <div class="bd">
+    <div class="field">
+      <div><label>单次概率（%）</label><input id="pbP" type="number" min="0.01" max="100" step="0.01" value="60"></div>
+      <div><label>次数</label><input id="pbN" type="number" min="1" step="1" value="3"></div>
+    </div>
+    <div class="out" id="pbOut"></div>
+    <p style="margin:10px 0 0;font-size:12.4px;color:var(--ink3)">例：催眠术 60% 连着放 3 回合，全部睡住约 21.6%；只要有一次中约 93.6%。</p>
+  </div>
+</div>
+
+<div class="note">口径说明：命中、会心、能力等级、异常状态这些沿用正作规则（本地对战的引擎血统来自正作），本作没有公布过对这套底层概率的改动清单，所以本页不列这类数字。上表只收官方明说过的内容。</div>
+
+<div class="chapnav"><a href="a5.html">← 附E 珍宝图鉴（待更新）</a><a href="index.html">回首页 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/prob.js"></script>
+</body>
+</html>

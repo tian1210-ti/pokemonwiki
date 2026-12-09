@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 操作与界面 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="操作与界面 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="c03">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="c03"><span class="n">03</span>操作与界面</h1>
+<div class="lead">桌面用键盘快捷键最快，手机横屏是重新设计过的双栏布局：左边看营地，右边看卡片，底部只留 6 个常用键加一个「更多」抽屉。</div>
+
+<h2>快捷键</h2>
+<div class="tw"><table>
+<thead><tr><th>按键</th><th>功能</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>1 / 2 / 3</td><td>切换 1× / 2× / 3× 倍速</td><td>三倍速有单帧预算上限，不会跳步</td></tr>
+<tr><td>空格</td><td>暂停 / 继续</td><td>暂停时界面照常可点</td></tr>
+<tr><td>B</td><td>建造工作台</td><td>7 大分类，双层悬浮建筑坞</td></tr>
+<tr><td>J</td><td>工作总控</td><td>优先处理、排班、生产、库房、待办、房间</td></tr>
+<tr><td>G</td><td>道馆与对战中心</td><td>九地区 3×3 总览</td></tr>
+<tr><td>I</td><td>背包</td><td>6 分类竖栏 + 图标格</td></tr>
+</tbody></table></div>
+
+<h2>地图上怎么点</h2>
+<ul>
+<li><strong>点地块看详情</strong>：伙伴卡与地块、建筑卡以右侧抽屉形式停靠，左侧保留六成以上营地视野，不挡顶部时间栏。</li>
+<li><strong>指令可追踪</strong>：采集、伐木、采矿、清理、搬运做完会立刻消掉指令图标，不会留下一堆空标记。</li>
+<li><strong>右下角图层</strong>：默认折叠成一个按钮，遇袭击或开避险区时会自动冒出避险按钮。</li>
+<li><strong>手机横屏</strong>：顶栏伙伴条收成胶囊，物资与时间并成一行，实景露出约 87%–90%。</li>
+</ul>
+
+<h2>六个图层看营地</h2>
+<div class="tw"><table>
+<thead><tr><th>模式</th><th>看什么</th><th>典型用法</th></tr></thead>
+<tbody>
+<tr><td>温度</td><td>室内外温差、火盆与发电机余热覆盖</td><td>入冬前找冷点补火盆</td></tr>
+<tr><td>房间品质</td><td>雅致度、家具、地板污渍</td><td>冲五档房间品质</td></tr>
+<tr><td>肥力</td><td>农田肥力与堆肥覆盖</td><td>规划轮作</td></tr>
+<tr><td>洁净光照</td><td>污渍与灯光覆盖</td><td>排打扫与照明</td></tr>
+<tr><td>美观</td><td>摆件与装饰覆盖</td><td>同时吃减压与工效加成</td></tr>
+<tr><td>防御</td><td>围墙完整度、掩体、哨位</td><td>守岛前查缺口</td></tr>
+</tbody></table></div>
+<div class="chapnav"><a href="c02.html">← 02 开局三日</a><a href="c04.html">04 世界 · 天气 · 灾害 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

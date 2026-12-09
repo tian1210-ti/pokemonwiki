@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专题 神兽机制 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="神兽机制 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="x2">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="x2"><span class="n">专题</span>神兽机制：来的顺序、席位、光环（全解）</h1>
+<div class="lead">神兽不是"随机抽取"那么简单：它来的顺序取决于<b>你已经拥有谁</b>，而不是时间表。看完这页你会明白为什么有的神兽一直不来、为什么放归会影响后续、为什么日月双神收齐后小星云就绝迹了。</div>
+
+<h2>一句话结论</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="card"><b>看"已拥有"不看天数</b><span>来访池由你已拥有的物种决定，与开营第几天无关</span></div>
+  <div class="card"><b>拥有即排除</b><span>持有某物种的闪光后，该物种不再来访</span></div>
+  <div class="card"><b>收齐会封顶</b><span>日月双神闪光齐了，小星云两条线都停</span></div>
+  <div class="card"><b>席位可迁移</b><span>换阵营有 24 小时宽限期，可自动续席</span></div>
+</div>
+
+<h2>来访判定的 9 条硬规则</h2>
+<div class="tw"><table>
+<thead><tr><th>情形</th><th>规则</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>已收普通色</td><td>仍有机会遇到同种的<b>闪光</b>（普通色不锁闪光）</td><td>v1.4.1</td></tr>
+<tr><td>已拥有闪光</td><td>该物种<b>不再来访</b>；放归后重新有机会</td><td>v1.4.1</td></tr>
+<tr><td>盒中 / 合体中</td><td>都计入"已拥有"，同样影响来访</td><td>v1.5 前后</td></tr>
+<tr><td>自己挂牌 / 借给公会</td><td>仍算已拥有，不会因为外借再来一只</td><td>v1.6</td></tr>
+<tr><td>公会外借与日月双神进度</td><td>会计入来访判定</td><td>v1.6</td></tr>
+<tr><td>集齐闪光索尔迦雷欧 + 露奈雅拉</td><td>科斯莫古与科斯莫姆<b>停止自然来访</b>；只集齐一只时，另一支仍可补</td><td>v1.6</td></tr>
+<tr><td>常驻神兽走散</td><td>保留原席位；来访面板会提示是否还有机会遇见闪光访客</td><td>v1.8.36</td></tr>
+<tr><td>常规访客只剩闪光可邀请</td><td>面板提示"仍可遇到闪光"，<b>不需要</b>为此预留永久席位</td><td>v1.8.36</td></tr>
+<tr><td>传奇伙伴换席</td><td>记住剩余暂住时间，不会因换席白白耗掉</td><td>v1.6</td></tr>
+</tbody></table></div>
+
+<h2>席位与时间：24 小时、30 天、7 天</h2>
+<div class="tw"><table>
+<thead><tr><th>项目</th><th>数值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>永久传奇席位</td><td>独立于 18 个活动名额</td><td>盒子与伙伴页都有「永久传奇席位」标识（v1.7.15）</td></tr>
+<tr><td>暂住时长</td><td>30 天</td><td>可跨盒互换或"让出永久席"转暂住（v1.7.15）</td></tr>
+<tr><td>阵营神兽驻留宽限</td><td>24 小时</td><td>换阵营时席位可平滑迁移续席（v1.8.35）</td></tr>
+<tr><td>会长专席</td><td>第 19 位闪光起源神兽</td><td>需担任对应阵营会长；0 营地席位、0 传奇席位，不会被反派抢走（v1.7.0）</td></tr>
+<tr><td>阵营冷却</td><td>加入锁 7 天，退会后 24 小时</td><td>v1.7.0 / v1.7.1</td></tr>
+</tbody></table></div>
+
+<h2>14 种神兽光环（入营生效，盒中不生效）</h2>
+<div class="tw"><table>
+<thead><tr><th>光环</th><th>作用</th><th>光环</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>丰收</td><td>农作产出</td><td>明心</td><td>减压</td></tr>
+<tr><td>安眠</td><td>睡眠精力恢复 +25%</td><td>悟道</td><td>经验获取</td></tr>
+<tr><td>疗愈</td><td>恢复与伤病</td><td>镇岳</td><td>承伤减免</td></tr>
+<tr><td>保鲜</td><td>食材腐坏变慢</td><td>锋芒</td><td>对战增伤</td></tr>
+<tr><td>巧工</td><td>制造效率</td><td>甘霖</td><td>烹饪 / 钓鱼</td></tr>
+<tr><td>开源</td><td>资源获取</td><td>寻珍</td><td>采集 / 调查</td></tr>
+<tr><td>疾风</td><td>移动速度</td><td>炽燃</td><td>燃料续航</td></tr>
+</tbody></table></div>
+<p>86 只传说与幻之逐一分配（v1.8.30）；光环用分色徽章显示在卡片上，搜索框能直接搜光环名（v1.7.21）。</p>
+
+<h2>对战里的神兽：每队最多 2 只</h2>
+<ul>
+<li>跨岛守擂、晚间天梯、势力混战（周赛与会长争夺）统一执行：<b>每队传说 + 幻之合计最多 2 只</b>，会长第 7 席的闪光起源守护神<b>也计入限额</b>（v1.7.18）。</li>
+<li>配队界面实时显示「传说 / 幻之 X / 2」，孤岛道馆「自动布阵」按新规自动选合规 6 宠。</li>
+<li>传说与幻之的六项个体值<b>恒为 31</b>，品质固定 SSR；来访时仍可能是闪光（v1.4.1）。</li>
+</ul>
+
+<h2>怎么利用这套规则</h2>
+<ol>
+<li><b>想要某只神兽</b>：先确认自己没持有它的闪光（持有即停产）；然后开属性吸引、留出营地周围空地，提高"遇见"的频率。</li>
+<li><b>想刷闪光神兽</b>：别急着收普通色——普通色不锁闪光；一旦拿到闪光就锁定该种，之后不会再刷到。</li>
+<li><b>要小星云两条线</b>：日月双神只收一只时另一支还能补；两只都收齐就彻底关门，别提前凑齐。</li>
+<li><b>换阵营</b>：留好 24 小时宽限，先在旧阵营确认驻留，再迁过去续席，避免白掉一席。</li>
+</ol>
+<div class="note">本页依据官方更新档案逐条整理（括号内为版本号），没有来源的推断一律不写。</div>
+
+<div class="chapnav"><a href="x1.html">← 专题 存档 × 时间</a><a href="a1.html">附A 伙伴索引 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

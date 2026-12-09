@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专题 存档 × 时间 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="存档 × 时间 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="x1">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="x1"><span class="n">专题</span>存档 × 时间：你的存档怎么决定世界节奏</h1>
+<div class="lead">这游戏里"时间"不是装饰：袭击倒计时、每日次数、天梯时段、作物与口粮、访客停留、事件保留，全都挂在营地时间与存档上。回档等于把<b>整条时间线</b>一起退回去——理解这点，很多"为什么它不来了"就有答案。</div>
+
+<h2>四个时间尺度</h2>
+<div class="tw"><table>
+<thead><tr><th>尺度</th><th>用到它的地方</th></tr></thead>
+<tbody>
+<tr><td><b>秒</b></td><td>自动保存间隔 30 秒；发电机 1 根柴 480 秒；织绒工棚 120 秒；道馆资源保留 3 分钟 / 1.5 分钟</td></tr>
+<tr><td><b>营地小时</b></td><td>24 小时作息排班（00–08 / 08–16 / 16–24）；60 级后训练每小时约下级所需经验 1%</td></tr>
+<tr><td><b>营地日</b></td><td>农田生长、口粮天数、临期保鲜、每日一次的资源补充、袭击周期</td></tr>
+<tr><td><b>自然日 / 时段</b></td><td>试炼塔每日 3 次（跨天重置）；天梯每晚 20:00–00:00（对局可顺延到 00:10）</td></tr>
+</tbody></table></div>
+
+<h2>存档里跟时间有关的东西</h2>
+<div class="tw"><table>
+<thead><tr><th>存了什么</th><th>影响什么</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>营地天数 <b>day</b>、岛屿种子 <b>seed</b>、岛屿编号</td><td>属于"身份字段"，跨设备与备份恢复时会比对；不匹配会被判为串档</td><td>启动页保险库逻辑</td></tr>
+<tr><td>进度代号（save_generation）</td><td>旧代不能覆盖新代，回档不会把新进度顶掉</td><td>同上</td></tr>
+<tr><td>自动保存 30 秒 + 三份滚动备份（10 分钟 / 1 小时）</td><td>最坏情况能退回约 10 分钟前，而不是整天</td><td>启动页提示 + 保险库</td></tr>
+<tr><td>切后台 / 关页的急救写入</td><td>手机被系统杀掉前的最后一次时间点不会丢</td><td>同上</td></tr>
+<tr><td>试炼塔当前层与剩余血量</td><td>跨层与读档保留实际血量（v1.9 前后）</td><td>更新档案</td></tr>
+</tbody></table></div>
+<div class="warn">结论：<b>回档 = 时间回退</b>。如果你在"第 40 天傍晚"存了档，之后打到第 43 天再读回旧档，世界就真回到第 40 天：作物、口粮、袭击倒计时、访客停留、甚至当晚天梯的场次都会跟着回去。想"刷时间"就得接受整条线一起倒退。</div>
+
+<h2>会被存档带着走的时间事件</h2>
+<div class="tw"><table>
+<thead><tr><th>事件</th><th>节奏 / 数值</th><th>与存档的关系</th></tr></thead>
+<tbody>
+<tr><td>反派袭击</td><td>首次在<b>开营满 3 天后</b>；之后通常间隔 <b>3–4 天</b>（v1.3.1）；强度平滑上升（v1.8.0）</td><td>倒计时随存档走；读旧档会把下次袭击一起推后</td></tr>
+<tr><td>恶劣天气推迟访客</td><td>暴雪等会推迟基拉祈来访；暴雪 / 冰雹 / 雷暴 / 热浪 / 沙暴期间<b>到期机会保留</b>（v1.8.16）</td><td>读档保留剩余停留时间</td></tr>
+<tr><td>星光事件</td><td>被打断后，天气转好且营地安全时会<b>重新出现</b>（v1.8.16）</td><td>不会因为读档而永久丢失</td></tr>
+<tr><td>岩石补充</td><td>营地附近不足 4 处可采岩石时，<b>每个营地日最多就近补 1 处</b>，每处 18 石材，只在可走到的露天空地（v1.7 系列）</td><td>按营地日结算，回档会回退补给</td></tr>
+<tr><td>商人 / 旅行者</td><td>按天刷新；仓库满时落到会面点或空地（v1.8.28）</td><td>刷新点随读档回退</td></tr>
+<tr><td>试炼塔次数</td><td>每自然日 3 次，<b>通关第 5 层才扣</b>；不到 5 层跨天续打也不扣</td><td>次数与当日绑定，不随营地时间</td></tr>
+<tr><td>天梯场次</td><td>每晚 20:00–00:00，00:00 后已开局可顺延到 00:10；每晚 6 场奖币（v1.7.18 / v1.8.37）</td><td>系统时间判定，不是营地时间</td></tr>
+</tbody></table></div>
+
+<h2>概率一览（有官方口径的部分）</h2>
+<div class="tw"><table>
+<thead><tr><th>项目</th><th>数值</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>野生等级追平营地</td><td>在营平均等级 ≥ 40 后，新来的普通远野有 <b>5%</b> 概率接近平均等级</td><td>v1.4.18</td></tr>
+<tr><td>野外催眠命中</td><td>唱歌 <b>55%</b>、催眠术 <b>60%</b>、暗黑洞 <b>70%</b>、催眠粉 / 恶魔之吻 <b>75%</b>、哈欠 <b>80%</b>、蘑菇孢子 <b>95%</b></td><td>平衡调整条目</td></tr>
+<tr><td>深井采掘机</td><td>三种模式等值切换，<b>稀有矿概率不变</b></td><td>v1.8.27</td></tr>
+<tr><td>海克斯抽卡</td><td>30 张、固定 3 选 1、同轮三张同阶、每张每轮刷新 1 次、棱彩每局 ≤ 2 张；初始队每 1 只闪光提高高阶回合概率</td><td>v1.8.38</td></tr>
+<tr><td>工坊回礼</td><td>未拥有优先；连抽按本批动态累计，避免同一件无限刷</td><td>v1.7.19</td></tr>
+<tr><td>袭击强度</td><td>改为平滑线性成长，不再跳档</td><td>v1.8.0</td></tr>
+<tr><td>野生闪光率 / 访客率 / 抽奖权重</td><td><b>官方未公布</b>，本手册不给数字</td><td>—</td></tr>
+</tbody></table></div>
+
+<h2>实用推论</h2>
+<ol>
+<li><b>想快点等到袭击</b>：别回档。回档会把倒计时一起退回去，等于白等。</li>
+<li><b>想保住稀有访客</b>：恶劣天气期间不用慌，机会不会消失；但如果这时候回档，剩余停留时间也会被退回旧值。</li>
+<li><b>想刷次数</b>：试炼塔看的是自然日（跨天重置），跟营地天数无关；天梯看的是真实时段，跟存档更无关。</li>
+<li><b>手机党</b>：切后台前不用手动存，30 秒自动 + 关页急救兜底；但<b>不要清浏览器数据</b>，那会连备份一起清。</li>
+</ol>
+<div class="note">页面只写能从官方更新档案与游戏内提示确认的机制；"改系统时钟会不会刷袭击""离线时间有没有补偿"这类问题，官方没有说明，本手册不做猜测。</div>
+
+<div class="chapnav"><a href="c21.html">← 21 小工具</a><a href="x2.html">专题 神兽机制 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19 存档与换机 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="存档与换机 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="c19">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="c19"><span class="n">19</span>存档与换机</h1>
+<div class="lead">不用账号，靠浏览器本地四层备份。自动保存每 30 秒一次，切后台与关页面另有急救写入；换设备用十位换机码或导出存档文件。</div>
+
+<h2>四层保护</h2>
+<div class="tw"><table>
+<thead><tr><th>层</th><th>存在哪里</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>1 · 主档</td><td>浏览器给游戏分配的本地文件区</td><td>游戏自己读写的主进度</td></tr>
+<tr><td>2 · 滚动备份</td><td>独立的本地数据库</td><td>每 10 分钟滚一代，每小时再往前滚一代，共三份轮转</td></tr>
+<tr><td>3 · 独立镜像</td><td>同一数据库的另一套记录</td><td>主档异常时按最新进度恢复</td></tr>
+<tr><td>4 · 关页急救</td><td>浏览器的轻量键值存储</td><td>关页或切后台瞬间同步写的应急副本，单份上限约 1.6 MB</td></tr>
+</tbody></table></div>
+
+<h2>几条关键结论</h2>
+<ul>
+<li><strong>不会用旧代覆盖新代</strong>：写入前会比较进度代号，老存档的写入会被直接丢弃。</li>
+<li><strong>保存前先试读</strong>：新版在保存时会先检查这份候选存档能不能读回来，读不回就保住上一份可用进度。</li>
+<li><strong>超时保护</strong>：打开存档库超过约 3 秒就降级重试，写入超过约 6 秒就中断本次事务，避免卡死。</li>
+<li><strong>页面隐藏就停写</strong>：切到后台或锁屏期间拒绝写入，防止写到一半被系统杀掉产生坏档。</li>
+<li><strong>多标签防互盖</strong>：同时开两个标签页也不会互相覆盖。</li>
+<li><strong>轻微损坏自愈</strong>：读档时会校准努力值、清理错误的休养标记与失效占用，卡住的旧档大多能自己恢复。</li>
+<li><strong>体积优化</strong>：本地存档与换机码都做了压缩，大营地体积减少九成以上，历史存档与旧码仍然能读。</li>
+</ul>
+
+<h2>换机与导出</h2>
+<ul>
+<li>菜单里一键生成 <b>10 位换机码</b>，在新设备输入即可接回营地；码对应的是手动备份，建议换机前重新生成一次。</li>
+<li>也可以直接导出存档文件留底，清理浏览器前先导一份最稳。</li>
+<li>版本更新不会清档：建筑、伙伴、盒子、努力值与徽章全部继承。</li>
+</ul>
+
+<div class="warn">如果你在微信或 QQ 内置浏览器里玩，后台被系统回收的概率更高，建议切到系统浏览器打开，本地保存更稳，也支持导出纪念卡图片。</div>
+<div class="chapnav"><a href="c18.html">← 18 图鉴与道具</a><a href="c20.html">20 下载与流畅度 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>
