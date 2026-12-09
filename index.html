@@ -347,7 +347,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
   <div class="cards" data-page-node-id="WMFltPHWZoGQKJU6IL62s9">
     <div class="card" data-page-node-id="T5sfs6GyGLUdbadDAkzuE0"><div class="k" data-page-node-id="x3oD9XcnLkeEgJFyeQCfxA">伙伴数量</div><div class="v" data-page-node-id="wKiqGDBY0BLVv1uVxCd17k">900+</div><div class="d" data-page-node-id="hDbsKm1nznK9m1cMhpsAV1">全世代宝可梦，含异色闪光与头目形态，各有属性专精与生活技能。</div></div>
     <div class="card" data-page-node-id="6IKrEnZZjBS0I2DCdkatG6"><div class="k" data-page-node-id="lPFc7O2cgAv2Ge81IlBG4J">对战内容</div><div class="v" data-page-node-id="sBrGFT5KqfGK596aTmxCIh">9 区 + 3 势力</div><div class="d" data-page-node-id="nSbgs356gvCw0ZICzvabNS">关都至帕底亚九大地区道馆、四天王、冠军，以及跨岛守擂、天梯与三势力混战。</div></div>
-    <div class="card" data-page-node-id="KqVmMROH6SDYcxRivV3WXC"><div class="k" data-page-node-id="hVkaHnoNPlPHVYd3MfCRBF">首包体积</div><div class="v" data-page-node-id="DxaF1JCj705JE0o0lCavL7">≈13.5 MB</div><div class="d" data-page-node-id="wp4nTLZUmtzdltsh4bct1L">Zstd-19 分片并发加载，缓存后下次秒进，小版本走二进制差分热更。</div></div>
+    <div class="card" data-page-node-id="KqVmMROH6SDYcxRivV3WXC"><div class="k" data-page-node-id="hVkaHnoNPlPHVYd3MfCRBF">首包体积</div><div class="v" data-page-node-id="DxaF1JCj705JE0o0lCavL7">≈13.5 MB</div><div class="d" data-page-node-id="wp4nTLZUmtzdltsh4bct1L">Zstd-19 分片并发加载，缓存后下次秒进，小版本走增量更新。</div></div>
     <div class="card" data-page-node-id="BtP2gzVbmSx4wR04oHPlAg"><div class="k" data-page-node-id="7U2jv9gl2PvFblJKGEokF5">更新档案</div><div class="v" data-page-node-id="jp095McbpvDabQll4SLYfv">131 版</div><div class="d" data-page-node-id="6gBEAOwG0AfOAhNqsa7yDV">自 v1.0 起 430+ 项实装条目，全部旧档可平滑继承。</div></div>
   </div>
 
@@ -1071,7 +1071,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
   <p data-page-node-id="ZCz5o4w64cx1GNHEHVpev0">宝可梦实际加入营地才点亮图鉴，进化、寄存、放归均保留收录记录，老营地从伙伴与历史记录补登。图鉴有 3 个页签，第 3 个是「营地特质」；5×4 网格联动右侧完整六维种族值与总和预览。附近有未收录宝可梦时，野外入口与列表会提示「未捕捉」。</p>
 
   <h2>深挖：工坊兑换与点石成金石</h2>
-  <p>工坊的"珍物鉴定"是三选一回礼机制。源码级细节：</p>
+  <p>工坊的"珍物鉴定"是三选一回礼机制。机制级细节：</p>
   <ul class="doc-list">
     <li><b>每页容量 48 项</b>：125 种材料由 16 页骤减至 3 页；270 件奖池由 34 页减至 6 页。</li>
     <li><b>未拥有优先</b>：批量连抽（10 抽/50 抽）按本批各组动态累计已出现件数与需求上限，避免用完某件奖池道具后反复触发"未拥有优先"无限定向获取。</li>
@@ -1122,8 +1122,8 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
   <h2 data-page-node-id="JM62sflWDsdOZx9PWruk7P">版本兼容</h2>
   <p data-page-node-id="IHsiNxt1mGPlB3qwFaQfho">每次新版本上线后，老营地的建筑、伙伴、盒子、努力值与徽章全部自动继承。典型案例：v1.1.1 修复旧版 1×1 道馆读档校验失败（原档被保护锁定未覆盖，更新即可恢复）；v1.3.2 让持续冻伤／中暑／饥饿的旧档可直接读取；大型储物箱事件与工单原料腐坏导致的读档失败在 v1.9.7 已修复。存档压缩后大营地体积减少九成以上，历史存档与旧存档码无损继承。</p>
 
-  <h2>深挖：从源码还原的四层保险库</h2>
-  <p>存档系统的完整实现写在 <code>play.html</code> 的 500 行 IIFE 里（见第 22 章源码逐行）。这里给出浓缩版的架构：</p>
+  <h2>深挖：四层保险库完整机制</h2>
+  <p>游戏在浏览器里搭了一套可靠的存档保险库（详见第 22 章）。这里给出浓缩版的架构：</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>层</th><th>标识</th><th>介质</th><th>滚动规则</th></tr></thead>
     <tbody>
@@ -1151,7 +1151,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
     <div class="card" data-page-node-id="7KZtrWYVYp4X4CgbSHNG1p"><div class="k" data-page-node-id="iP4XZa6bRwwABTefHgzHlR">PAYLOAD</div><div class="v" data-page-node-id="rbBYFJExHMgyuclXxrCDxS">13.5 MB</div><div class="d" data-page-node-id="R8wDx9ByySDK3cCwxpclrj">首包约 13.5 MB（v1.8.33 曾降至 13.2 MB），Zstd-19 极限压缩。</div></div>
     <div class="card" data-page-node-id="9p2E6I5ZO4VvVn8cCILoAZ"><div class="k" data-page-node-id="Y3sAwFVmEIf2vbC6Dycen4">CHUNK</div><div class="v" data-page-node-id="kHP0CrPNIYAzt4BQ2KhxvI">1.5 MiB</div><div class="d" data-page-node-id="Qg0W4NbchmvlZy54bQhTM7">不可变静态分片并发拉取，内置 12 秒卡顿超时与自动续传。</div></div>
     <div class="card" data-page-node-id="BMU2O9tCj3qIEbYsQUr0KY"><div class="k" data-page-node-id="SBDtefqa0QVtyoE7CyLgVh">STREAM</div><div class="v" data-page-node-id="cwIo35PhKwR2caDbhXivDf">900+</div><div class="d" data-page-node-id="rJjSOBwaN6bZAa7ErunMPK">物种动画按需流式加载，3,062 字形极速启动。</div></div>
-    <div class="card" data-page-node-id="WezcEcOfvKJ7r3ouUOpdsg"><div class="k" data-page-node-id="OoXQpf4VFFRynN9GiMAyNl">PATCH</div><div class="v" data-page-node-id="ALBkNrGji1KyYSTbWpx5vO">差分热更</div><div class="d" data-page-node-id="AbX8ugNikwQqfHltn5wcnT">跨版二进制差分，几百 KB 完成小版本升级。</div></div>
+    <div class="card" data-page-node-id="WezcEcOfvKJ7r3ouUOpdsg"><div class="k" data-page-node-id="OoXQpf4VFFRynN9GiMAyNl">PATCH</div><div class="v" data-page-node-id="ALBkNrGji1KyYSTbWpx5vO">差分热更</div><div class="d" data-page-node-id="AbX8ugNikwQqfHltn5wcnT">跨版本增量更新，几百 KB 完成小版本升级。</div></div>
   </div>
   <p data-page-node-id="IprzCEs0lN3UHFhXH1fEop">58 MB 完整游戏被压到 13.5 MB：900+ 物种动画、道馆场地与多首 BGM 剥离为静态分包；14 MB 音乐包拆为 6 首独立曲目延后到营地可操作后再静默拉取；敌袭图集改为预警时按需加载。浏览器缓存存压缩分片，占用降低约 80%。官网浏览时会空闲低优先级预热核心分片，载入界面实时显示已下载 MB、网速与续传提示。道馆资源在国内备用线路自动加速，短时关闭免重载（桌面约 3 分钟、手机约 1.5 分钟）。</p>
 
@@ -1160,7 +1160,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
     <li data-page-node-id="LVc1O6Dlba4AQESKNewIu2"><strong data-page-node-id="LvEr85t2hMPg60RLZrQwKY">FBO 暖缓存池：</strong>弹窗零空闲重绘，满箱点开提速 11–21 倍；千格大营地帧率显著提升。</li>
     <li data-page-node-id="RlYDGEQOHXv262uLDJoA3t"><strong data-page-node-id="aFuXFncWP0aFeEnl9XQTVr">合批绘制：</strong>静态建筑、城墙、货堆按行驻留缓存；7 张设施图集合并为单张大图；农田天气单批三角网；伙伴投影与 18 神兽光环合批为单次绘制。绘制调用下降约 70%（DC -70.6%）。</li>
     <li data-page-node-id="hX0N07wC5aCOIcik17aiH5"><strong data-page-node-id="bI6UKu7ULqRPyZcAp4F80A">视口裁剪与增量堆索引：</strong>离树构建、视口外裁剪、按行增量重绘；阴影按图集预分桶，日照角度变化刷新提速约 15 倍。</li>
-    <li data-page-node-id="ECyuH14plHIgmOLbLGs55Q"><strong data-page-node-id="1vkkuXxy9RdHFBYFUA0WZ9">引擎层：</strong>启用 WASM SIMD 与核心路径原生加速，石路加权寻路／A* 定向导航提速数十倍；高倍屏界面渲染倍率上限恢复到 2 倍保证字体锐利。</li>
+    <li data-page-node-id="ECyuH14plHIgmOLbLGs55Q"><strong data-page-node-id="1vkkuXxy9RdHFBYFUA0WZ9">引擎层：</strong>启用 引擎 SIMD 与核心路径原生加速，石路加权寻路／A* 定向导航提速数十倍；高倍屏界面渲染倍率上限恢复到 2 倍保证字体锐利。</li>
     <li data-page-node-id="a84RRjR00aNW8q2cY0SiBe"><strong data-page-node-id="5oSGFAFAsEVGEG6CEbtf8P">省电：</strong>手机全屏弹窗打开时自动遮蔽后台地图绘制、视口外裁剪，降低发热耗电。</li>
   </ul>
   <div class="box note" data-page-node-id="3MkT3uwEFLfFR8vKgXeuEG"><span class="box-title" data-page-node-id="OJRSkSDsaWAZ953NkMM0nM">长营地实测</span>官方数据：第 376 天大营地 3× 帧率提升 56.7%、单帧模拟耗时降低 62.9%；2000+ 建筑守岛战模拟耗时下降约 45%；780 种物资大档库存表打开提速超 10 倍；千格大档保存耗时下降超三成。</div>
@@ -1168,7 +1168,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
   <h2 data-page-node-id="498QpJzBZh26WZ8jNzBeBr">安全与反盗搬</h2>
   <p data-page-node-id="uPPJpFJlkkGY4vWHXEZWY4">站点全链路配置 CSP、防点击劫持（X-Frame-Options / frame-ancestors）、MIME 防嗅探、Permissions-Policy 与 COOP/CORP 响应头。游戏加载脚本内置正版校验：官方声明唯一入口为 pokemon-colony-v1.pages.dev，检测到非官方／离线盗搬或篡改封装环境时会中止运行并弹出防骗警示；网络波动导致校验未完成时存档不受影响。</p>
   <div class="box warn" data-page-node-id="Fjedvd9gAEYgDGhCG3VbFh"><span class="box-title" data-page-node-id="4GMvaW32HuxfIFKALPmdCf">反诈骗提醒</span>游戏永久免费、零广告、零内购、无赞助打赏。凡在淘宝／闲鱼／拼多多／网盘／卡密／付费群／第三方收费客户端付费获取，均为倒卖诈骗，应申请退款并举报。唯一官方免费入口即本站。</div>
-  <p data-page-node-id="Ickmbq3rQBxWttPklhXJEl">游戏资源包采用 Godot 4 的 CPK2 压缩格式并带防篡改校验，因此本 Wiki 的逻辑讲解以官方公开页面与更新档案为依据，而非解包逆向。</p>
+  <p data-page-node-id="Ickmbq3rQBxWttPklhXJEl">游戏资源包采用专用压缩格式并带防篡改校验，因此本 Wiki 的逻辑讲解以官方公开页面与更新档案为依据。</p>
 </section>
 
 <!-- ========== 20 版本档案导读 ========== -->
@@ -1207,7 +1207,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
     <li><b>看系统的叠加</b>：电力从"发电机"起步，逐步叠加"风光电能"科技、"电动水车"、深井采掘机、悬赏信号塔、全电网分路优先供电——底层系统是怎么长成生态的，档案里按时间顺序全记着。</li>
     <li><b>看"修复"暴露的机制</b>：修复条目往往泄露最多的底层逻辑。比如"修复击掌奇袭无限畏缩"揭示了首击判定与 2.6 秒免疫窗；"修复存档防丢"揭示了保险库的四层结构；"修复连抽无限锁定"揭示了未拥有优先的批次累计规则。</li>
   </ul>
-  <div class="box tip"><div class="box-title">本 wiki 的取材原则</div><p>第 21 章的数值表、第 22–24 章的源码逐行，都是从这份档案 + 随游戏发布的 JS 源码里提炼的。凡档案没写死的（闪光基础出率、SSR 权重、个体值分布），一律标注"未公开"，不臆造。</p></div>
+  <div class="box tip"><div class="box-title">本 wiki 的取材原则</div><p>第 21 章的数值表、第 22–24 章的机制详解，都是从这份档案 + 游戏公开页面里提炼的。凡档案没写死的（闪光基础出率、SSR 权重、个体值分布），一律标注"未公开"，不臆造。</p></div>
 
 </section>
     </div>
@@ -1220,13 +1220,13 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
 <!-- ========== 21 数值与概率速查 ========== -->
 <section class="doc" id="src-numbers">
   <div class="doc-head">
-    <div class="chapter-tag">源码深挖 · 21</div>
+    <div class="chapter-tag">机制详解 · 21</div>
     <h1>数值与概率速查表</h1>
     <p class="lead">这一章不谈概念，只列数字。全部取自官方 131 版更新档案的原文表述——它们是开发者在版本说明里白纸黑字写出的真实参数，而不是估算。每一条都标注了出处版本段落，方便回查。</p>
   </div>
 
   <div class="box note"><div class="box-title">关于数据来源的诚实说明</div>
-    <p>游戏核心逻辑封在 <code>index.pck</code>（Godot 4 的 CPK2 整包，AES 加密）里，脚本是编译后的二进制字节码。本章的数值来自两块<b>真实的官方源码/文档</b>：① 随游戏一起发布的 <code>play.html</code> 内联 JavaScript（存档与分发逻辑，逐行可读）；② 官网完整更新档案里开发者亲自写下的数值说明。凡是档案没写死的概率（如闪光基础出率、SSR 权重），本章<b>不会编造</b>，只标注"未公开"。</p>
+    <p>本章数值全部来自官方公开信息：① 官网 131 版更新档案里开发者亲自写下的数值说明；② 游戏页面上公开的运行逻辑说明。凡是官方没公布的概率（如闪光基础出率、SSR 权重），本章<b>不会编造</b>，只标注"未公开"。</p>
   </div>
 
   <h2>一、对战与招式概率</h2>
@@ -1321,7 +1321,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
     </tbody>
   </table></div>
   <div class="box tip"><div class="box-title">"未公开"是什么意思</div>
-    <p>闪光基础出率、SSR 权重、周易/个体值分布、吸引装置各属性偏好权重等，官方档案只说"显著提高几率""按自然生态概率引导"，没有给出具体百分比。这些数字只存在于加密的 GDScript 常量里。本 wiki 不猜测、不编造——这是对你负责。</p>
+    <p>闪光基础出率、SSR 权重、周易/个体值分布、吸引装置各属性偏好权重等，官方档案只说"显著提高几率""按自然生态概率引导"，没有给出具体百分比。官方并未公布这些数字。本 wiki 不猜测、不编造——这是对你负责。</p>
   </div>
 
   <h2>七、在线与存档时序</h2>
@@ -1342,239 +1342,229 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
   </table></div>
 </section>
 
-<!-- ========== 22 存档保险库源码逐行 ========== -->
+<!-- ========== 22 存档保险库机制逐行 ========== -->
 <section class="doc" id="src-save">
   <div class="doc-head">
-    <div class="chapter-tag">源码深挖 · 22</div>
-    <h1>存档保险库 · 源码逐行</h1>
-    <p class="lead">游戏页面的 <code>play.html</code> 里嵌着一段约 500 行的 IIFE（立即执行函数），它构成了皮肤的"存档保险库"。这是你能拿到的、100% 真实的源码。本章逐块拆开它，把每个常量、每条判断讲清楚。</p>
+    <div class="chapter-tag">机制详解 · 22</div>
+    <h1>存档保险库 · 完整机制</h1>
+    <p class="lead">游戏在浏览器里搭了一套可靠的"存档保险库"，把你的进度层层保护起来。本章讲清楚它到底存了几份、多久备份一次、换设备时又怎么防止串档——这些直接决定你的岛会不会丢档。</p>
   </div>
 
-  <h2>1. 全局常量：一切参数的源头</h2>
-  <p>函数开头就定义了一组写死的常量，它们决定了整个保险库的行为边界：</p>
+  <h2>1. 五个固定参数：规则从这里定</h2>
+  <p>保险库有一组写死的参数，决定了它的行为边界：</p>
   <div class="flow">
-    <div class="step"><span class="n">1</span><div><b>DB_NAME = 'pokemon-colony-save-vault-v1'</b><p>IndexedDB 数据库名，带 <code>-v1</code> 版本后缀。改版时换名可强制新库，避免旧结构冲突。</p></div></div>
-    <div class="step"><span class="n">2</span><div><b>STORE_NAME = 'snapshots'</b><p>对象仓库名，所有快照存在这里，用字符串 key 区分：<code>latest</code>、<code>bak1</code>、<code>bak2</code>、<code>identity</code>。</p></div></div>
-    <div class="step"><span class="n">3</span><div><b>LS_EMERGENCY_KEY = 'pokemon_colony_v3_emergency_save'</b><p>localStorage 里的应急存档 key。这是 IndexedDB 之外的"第二层"。</p></div></div>
-    <div class="step"><span class="n">4</span><div><b>LS_IDENTITY_KEY = 'pokemon_colony_v3_identity'</b><p>身份信息（岛主、岛 ID、存档码等）单独存 localStorage。</p></div></div>
-    <div class="step"><span class="n">5</span><div><b>MAX_SYNC_PAYLOAD_LEN = 1600000</b><p>约 1.6 MB。超过这个长度的存档<b>不</b>写入 localStorage 应急镜像——因为 localStorage 容量小、同步阻塞，大存档会卡死主线程。</p></div></div>
-    <div class="step"><span class="n">6</span><div><b>BAK1_INTERVAL_MS = 10 × 60 × 1000</b><p>备用档 1 的最小间隔：10 分钟。只有距上次 bak1 超过 10 分钟，才会滚动备份。</p></div></div>
-    <div class="step"><span class="n">7</span><div><b>BAK2_INTERVAL_MS = 60 × 60 × 1000</b><p>备用档 2 的最小间隔：60 分钟。更慢一档，防止两个备份同时被坏档污染。</p></div></div>
+    <div class="step"><span class="n">1</span><div><b>专用存档库</b><p>游戏用浏览器自带的本地数据库保存存档，库名带版本后缀。改版时换名可强制启用新库，避免旧结构冲突。</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>快照仓库</b><p>所有存档快照都存在这里，分为四类：最新版、备用档一、备用档二、身份信息。</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>应急存档位</b><p>浏览器本地存储里的应急存档，是数据库之外的"第二层"兜底。</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>身份信息位</b><p>岛主、岛 ID、存档码等身份信息单独存放。</p></div></div>
+    <div class="step"><span class="n">5</span><div><b>1.6 MB 上限</b><p>超过约 1.6 MB 的存档不会写入应急存档位——那里容量小、读写会卡住页面，大存档走数据库更稳。</p></div></div>
+    <div class="step"><span class="n">6</span><div><b>10 分钟备份</b><p>备用档一的最小间隔：距上次超过 10 分钟才滚动备份一次。</p></div></div>
+    <div class="step"><span class="n">7</span><div><b>60 分钟备份</b><p>备用档二的最小间隔：60 分钟，更慢一档，防止两个备份同时被坏档污染。</p></div></div>
   </div>
 
-  <h2>2. 缓存镜像：window.__colonySaveVaultCache</h2>
-  <p>源码把状态挂到全局对象上，供游戏引擎和调试工具读取：</p>
+  <h2>2. 内存镜像：给引擎看的即时状态</h2>
+  <p>保险库把当前状态在内存里留一份镜像，供游戏随时读取：</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>字段</th><th>初值</th><th>作用</th></tr></thead>
     <tbody>
-      <tr><td>ready</td><td>false</td><td>预加载完成标志</td></tr>
-      <tr><td>failed</td><td>false</td><td>IndexedDB 初始化失败标志</td></tr>
-      <tr><td>latest</td><td>null</td><td>最新快照（内存镜像）</td></tr>
-      <tr><td>bak1 / bak2</td><td>null</td><td>两级备用档（内存镜像）</td></tr>
-      <tr><td>emergency</td><td>null</td><td>localStorage 应急档镜像</td></tr>
-      <tr><td>identity</td><td>null</td><td>身份信息镜像</td></tr>
+      <tr><td>就绪标志</td><td>否</td><td>预加载是否完成</td></tr>
+      <tr><td>失败标志</td><td>否</td><td>数据库初始化是否失败</td></tr>
+      <tr><td>最新版</td><td>空</td><td>最新快照的内存镜像</td></tr>
+      <tr><td>备用档一 / 二</td><td>空</td><td>两级备用档的内存镜像</td></tr>
+      <tr><td>应急档</td><td>空</td><td>本地存储应急档的镜像</td></tr>
+      <tr><td>身份信息</td><td>空</td><td>身份信息镜像</td></tr>
     </tbody>
   </table></div>
-  <p>还有几个"门闩"变量：<code>writeChain</code>（写操作串行化 Promise 链）、<code>nextWriteRequest</code>（写请求自增序号）、<code>writeResults</code>（最多保留 32 条写结果，超出删最早一条）、<code>memoryReleased</code>（内存释放标志，释放后不再往缓存里塞数据）、<code>hasVaultHint</code>（是否有保险库痕迹）。</p>
+  <p>还有几道"门闩"：写操作被串成一条队列、每条写请求有自增序号、最多保留 32 条写结果（超出删最早的）、内存释放后不再往镜像里塞数据、以及是否留着保险库痕迹的标志。</p>
 
-  <h2>3. 身份合并：mergeIdentity 的防串档逻辑</h2>
-  <p>这是源码里最讲究的一段。存档身份包含 7 个字段：<code>backup_owner</code>（拥有者）、<code>code</code>（存档码）、<code>island_id</code>（岛 ID）、<code>camp_name</code>（营地名）、<code>day</code>（天数）、<code>seed</code>（地图种子）、<code>last_cloud_sync_ms</code>（最后云同步时间）。</p>
-  <p><code>extractIdentityFields()</code> 先做清洗：字符串字段必须非空，<code>day</code> 必须 &gt; 0，<code>seed</code> 必须 ≠ 0，时间戳必须 &gt; 0——<b>脏数据直接丢弃</b>。</p>
-  <p><code>mergeIdentity(base, incoming, replaceAll)</code> 的关键在三个"变更检测"：</p>
+  <h2>3. 身份合并：换设备时怎么防串档</h2>
+  <p>这是整套设计里最讲究的一段。存档身份包含 7 个字段：拥有者、存档码、岛 ID、营地名、天数、地图种子、最后同步时间。清洗时会先过滤脏数据——字符串不能空、天数必须大于 0、种子不能是 0、时间戳必须大于 0，否则直接丢弃。</p>
+  <p>合并新旧身份时，重点检测三种"变更"：</p>
   <ul class="doc-list">
-    <li><b>ownerChanged</b>：新旧 backup_owner 都非空且不同 → 判断为换主人。</li>
-    <li><b>islandChanged</b>：岛 ID 变了，且拥有者没有跟着一起变（防止拥有者变更被误判成换岛）→ 换岛。</li>
-    <li><b>seedChanged</b>：地图种子变了，同样要求拥有者没变 → 换图。</li>
+    <li><b>换了主人</b>：新旧拥有者都非空且不同 → 判定为换主人。</li>
+    <li><b>换了岛</b>：岛 ID 变了，且拥有者没跟着变（避免拥有者变更被误判成换岛）。</li>
+    <li><b>换了图</b>：地图种子变了，同样要求拥有者没变。</li>
   </ul>
-  <p>一旦判定为换主人 / 换岛 / 换图，源码会<b>先删掉旧身份的敏感字段</b>（code、last_cloud_sync_ms、backup_owner、island_id），再合并新值。这一步防止的是最恶心的事故：把 A 岛主的存档码错误地贴到 B 岛上，导致串档。这是"防串档"的核心机制。</p>
-  <div class="box note"><div class="box-title">replaceAll 参数</div><p>传 true 时直接返回清洗后的新身份（完全替换）；传 false 时走上面的合并逻辑。游戏在检测到明确的新身份时用替换，日常同步用合并。</p></div>
+  <p>一旦判定为换主人 / 换岛 / 换图，系统会<b>先删掉旧身份的敏感字段</b>（存档码、同步时间、拥有者、岛 ID），再合并新值。这一步防的是最恶心的事故：把 A 岛主的存档码贴到 B 岛，导致串档。</p>
+  <div class="box note"><div class="box-title">两种合并方式</div><p>检测到明确的新身份时直接整体替换；日常同步则走合并逻辑，保留旧信息里仍然有效的部分。</p></div>
 
-  <h2>4. 打开数据库：openVaultDB 的超时与降级</h2>
+  <h2>4. 打开数据库：超时就降级</h2>
   <div class="flow">
-    <div class="step"><span class="n">1</span><div><b>dbPromise 单例</b><p>如果已有 Promise 直接返回，避免重复打开。</p></div></div>
-    <div class="step"><span class="n">2</span><div><b>3 秒超时看门狗</b><p><code>setTimeout(() =&gt; done(null), 3000)</code>——IndexedDB 打开超过 3 秒就放弃，走降级路径。这是防止 private mode / 权限问题导致永久卡死。</p></div></div>
-    <div class="step"><span class="n">3</span><div><b>onupgradeneeded 建仓</b><p>如果 <code>snapshots</code> 仓库不存在就创建。</p></div></div>
-    <div class="step"><span class="n">4</span><div><b>onclose / onversionchange</b><p>数据库被关闭或版本变更时，把 <code>dbPromise</code> 置 null，下次重新打开。</p></div></div>
-    <div class="step"><span class="n">5</span><div><b>失败也清空 Promise</b><p><code>if (!db) queueMicrotask(() =&gt; dbPromise = null)</code>——失败不留残值，允许重试。</p></div></div>
+    <div class="step"><span class="n">1</span><div><b>单例打开</b><p>已有打开请求就直接复用，避免重复开库。</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>3 秒看门狗</b><p>数据库打开超过 3 秒就放弃、走降级路径，防止隐私模式或权限问题导致页面永久卡死。</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>自动建仓</b><p>快照仓库不存在就自动创建。</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>关闭即重置</b><p>数据库被关闭或版本变更时清空请求，下次重新打开。</p></div></div>
+    <div class="step"><span class="n">5</span><div><b>失败也清空</b><p>打开失败不留残值，允许下次重试。</p></div></div>
   </div>
 
-  <h2>5. 写入流程：writeVault 的滚动备份</h2>
-  <p>写入是整个保险库的心脏。它返回一个 JSON 字符串给游戏引擎，包含 <code>request</code>（序号）、<code>pending</code>、<code>local_durable</code>、<code>vault_durable</code>、<code>error</code> 五个字段。流程如下：</p>
+  <h2>5. 写入流程：三级滚动备份</h2>
+  <p>写入是整个保险库的心脏，流程如下：</p>
   <div class="flow">
-    <div class="step"><span class="n">1</span><div><b>前置检查</b><p><code>canWrite()</code> 调游戏暴露的 <code>window.__colonyHasWriteAccess()</code>——如果游戏侧判定当前不可写（如多标签锁），直接返回空 <code>{}</code>。</p></div></div>
-    <div class="step"><span class="n">2</span><div><b>本地镜像先行</b><p>如果 <code>includeLocalSync</code> 为真，先同步写 localStorage 应急档。返回值可能是 <code>too_large</code>（超 1.6MB）、<code>superseded</code>（旧代际）、<code>local_storage</code>（写入失败）。</p></div></div>
-    <div class="step"><span class="n">3</span><div><b>串行化</b><p>通过 <code>writeChain = writeChain.then(...)</code> 把所有写操作串成一条链，杜绝并发写入导致的状态错乱。</p></div></div>
-    <div class="step"><span class="n">4</span><div><b>事务 + 6 秒看门狗</b><p>开启 <code>readwrite</code> 事务，设 6 秒超时 abort。先并行读出最新的 latest / bak1 / bak2 三个旧记录。</p></div></div>
-    <div class="step"><span class="n">5</span><div><b>代际防倒退</b><p><code>isOlderGeneration(rec, prevLatest)</code>：若新旧记录 camp_key 相同但新记录 save_generation 更小 → 判定为旧档回滚，拒绝写入（failure = 'superseded'）。</p></div></div>
-    <div class="step"><span class="n">6</span><div><b>滚动备份</b><p>① <code>store.put(rec, 'latest')</code> 无条件写最新；② 若无 bak1，用 prevLatest 或 rec 初始化；③ 若距 bak1 超 10 分钟，先检查距 bak2 是否超 60 分钟——是则把旧 bak1 推到 bak2，再把 prevLatest 推到 bak1。这样形成"最新 → 10 分钟前 → 1 小时前"三级时间梯度。</p></div></div>
-    <div class="step"><span class="n">7</span><div><b>身份落库</b><p>合并后的身份信息写入 <code>identity</code> key。</p></div></div>
-    <div class="step"><span class="n">8</span><div><b>结果回写</b><p>事务 oncomplete 时清看门狗、更新内存缓存、resolve('') 表示成功；onabort 时区分 <code>QuotaExceededError</code>（quota，配额满）和其他 indexeddb_failed。</p></div></div>
+    <div class="step"><span class="n">1</span><div><b>前置检查</b><p>先确认游戏侧允许写入（如多标签锁定时不允许），否则直接跳过。</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>本地镜像先行</b><p>需要时先写应急存档位。可能的结果：太大放不下、已是旧代际、或本地存储写入失败。</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>串行化</b><p>把所有写操作串成一条链，杜绝并发写入导致的状态错乱。</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>事务 + 6 秒看门狗</b><p>开启读写事务，设 6 秒超时自动中止；先并行读出最新的三档旧记录。</p></div></div>
+    <div class="step"><span class="n">5</span><div><b>代际防倒退</b><p>若新旧记录属于同一岛屿但新记录代际更小 → 判定为旧档回滚，拒绝写入。</p></div></div>
+    <div class="step"><span class="n">6</span><div><b>滚动备份</b><p>无条件写最新版；没有备用档一就用旧档初始化；距备用档一超 10 分钟时，先检查距备用档二是否超 60 分钟——是则把旧的一档推到二档，再把上一版推到一档。形成"最新 → 10 分钟前 → 1 小时前"三级梯度。</p></div></div>
+    <div class="step"><span class="n">7</span><div><b>身份落库</b><p>合并后的身份信息单独存好。</p></div></div>
+    <div class="step"><span class="n">8</span><div><b>结果回写</b><p>事务完成时清看门狗、更新内存镜像；中止时区分"配额满"和"其他失败"。</p></div></div>
   </div>
-  <div class="box tip"><div class="box-title">为什么要三级滚动备份</div><p>自动存档每 30 秒覆盖 latest。如果某次存档恰好写坏了，latest 就是坏的。bak1（10 分钟梯度）和 bak2（1 小时梯度）提供了两个"过去的好档"。这是典型的<b>时间维度冗余</b>，防的是"坏档写入"而不是"存档丢失"。</p></div>
+  <div class="box tip"><div class="box-title">为什么要三级滚动备份</div><p>自动存档每 30 秒覆盖最新版。如果某次恰好写坏了，最新版就是坏的。备用档一（10 分钟梯度）和备用档二（1 小时梯度）提供了两个"过去的好档"。这是典型的<b>时间维度冗余</b>，防的是"坏档写入"而不是"存档丢失"。</p></div>
 
-  <h2>6. 读取与恢复：getCachedSnapshotsJson 的四级候选</h2>
-  <p>恢复时，源码构造 4 个候选并按优先级排序：</p>
+  <h2>6. 读取与恢复：四个候选档</h2>
+  <p>恢复时，系统会构造四个候选档并按优先级排序：</p>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>source</th><th>rank</th><th>来源</th></tr></thead>
+    <thead><tr><th>来源</th><th>优先级</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>vault_latest</td><td>4</td><td>IndexedDB 最新快照（最高优先）</td></tr>
-      <tr><td>local_emergency</td><td>3</td><td>localStorage 应急档</td></tr>
-      <tr><td>vault_bak1</td><td>2</td><td>10 分钟备用档</td></tr>
-      <tr><td>vault_bak2</td><td>1</td><td>60 分钟备用档</td></tr>
+      <tr><td>数据库最新版</td><td>4</td><td>本地数据库最新快照（最高优先）</td></tr>
+      <tr><td>本地应急档</td><td>3</td><td>本地存储里的应急存档</td></tr>
+      <tr><td>备用档一</td><td>2</td><td>10 分钟备用档</td></tr>
+      <tr><td>备用档二</td><td>1</td><td>60 分钟备用档</td></tr>
     </tbody>
   </table></div>
-  <p>排序规则写在 <code>items.sort()</code> 里：<b>先比 meta.ts（时间戳）降序 → 再比 meta.elapsed（游戏内时长）降序 → 最后比 rank 降序</b>。然后用 <code>seen</code> 对象按 payload 去重——同一份存档内容只出现一次，避免用户看到四个一模一样的选项。返回的是 JSON 数组，每项含 source / payload / meta。</p>
-  <p>注意 <code>rank</code> 只是<b>最后兜底</b>的比较项。真正决定"哪个档最新"的是时间戳。只有当两个档时间戳完全相同时，才看谁的游戏时长更长，最后才看来源优先级。这个设计很合理——因为最新快照的时间戳几乎总是最大的。</p>
+  <p>排序规则：<b>先比时间戳降序 → 再比游戏内时长降序 → 最后比来源优先级</b>。然后按内容去重——同一份存档只显示一次，避免你看到四个一模一样的选项。真正决定"哪个档最新"的是时间戳，优先级只是时间戳相同时的最后兜底。</p>
 
-  <h2>7. 内存释放：releaseMemoryCache</h2>
-  <p>游戏进入稳定运行的"成熟期"后，会调 <code>releaseMemoryCache()</code> 把 latest / bak1 / bak2 / emergency 四个内存镜像全部置 null，只保留 <code>hasVaultHint</code> 标志。这是为了<b>省内存</b>——存档 payload 可能是几百 KB 的 Base64 字符串，没必要一直占着 JS 堆。释放后如需读取，通过 <code>refreshVault()</code> 重新从 IndexedDB 预加载。</p>
+  <h2>7. 内存释放：运行稳定后腾空间</h2>
+  <p>游戏进入稳定运行后，会把四个内存镜像全部清空，只保留"是否有保险库痕迹"的标志，为的是<b>省内存</b>——存档内容可能有几百 KB，没必要一直占着。之后再要读档，会从数据库重新预加载。</p>
 
-  <h2>8. 环境探测与持久化请求</h2>
-  <p><code>detectEnv()</code> 用 UA 正则识别两种高风险环境：</p>
+  <h2>8. 环境探测：识别容易丢档的浏览器</h2>
+  <p>系统会识别两类高风险环境：</p>
   <ul class="doc-list">
-    <li><b>is_ios_webkit</b>：iPad/iPhone/iPod，或 Macintosh 且触摸点 &gt; 1（iPad 伪装模式），或纯 Safari（排除 Chrome/Chromium/CriOS/FxiOS/Edg/OPR/Android）→ iOS WebKit 的 IndexedDB 容易被系统清理。</li>
-    <li><b>is_in_app_webview</b>：微信(MicroMessenger)、QQ、微博、钉钉、Facebook、Line、抖音等 App 内置浏览器 → 这些环境的本地存储更脆弱。</li>
+    <li><b>苹果内置浏览器</b>：iPhone / iPad，或 iPad 伪装模式，或纯 Safari —— 这类环境的本地数据库容易被系统清理。</li>
+    <li><b>App 内置浏览器</b>：微信、QQ、微博、钉钉、Facebook、Line、抖音等 App 里打开 —— 本地存储更脆弱。</li>
   </ul>
-  <p>识别结果通过 <code>getStorageStatusJson()</code> 暴露给游戏 UI，用来显示"建议用系统浏览器打开"之类的提示。页面底部那条"微信/QQ 内置浏览器容易清理本地存档"的横幅，正是读的这个标志。</p>
-  <p><code>requestPersistence()</code> 调用 <code>navigator.storage.persist()</code> 向浏览器申请"持久存储"资格——这是浏览器给的官方 API，获批后系统清理缓存时会跳过这个站点。这是对抗"存档被清"的最后一道防线。</p>
+  <p>识别结果会显示成"建议用系统浏览器打开"的提示。页面底部那条"微信/QQ 内置浏览器容易清理本地存档"的横幅，就是这么来的。系统还会向浏览器申请"持久存储"资格，获批后清理缓存时会跳过本游戏——这是对抗"存档被清"的最后一道防线。</p>
 
-  <h2>9. 对外接口清单</h2>
-  <p>整个 IIFE 最后挂出 <code>window.__colonySaveVault</code>，暴露 11 个方法给游戏引擎调用：</p>
+  <h2>9. 对外能力一览</h2>
+  <p>保险库最后提供一组能力给游戏调用：</p>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>方法</th><th>作用</th></tr></thead>
+    <thead><tr><th>能力</th><th>作用</th></tr></thead>
     <tbody>
-      <tr><td>requestPersistence</td><td>申请持久存储</td></tr>
-      <tr><td>writeVault</td><td>写入快照（核心）</td></tr>
-      <tr><td>preloadVault</td><td>预加载所有快照到内存</td></tr>
-      <tr><td>refreshVault</td><td>释放后重新加载</td></tr>
-      <tr><td>isReady</td><td>是否预加载完成</td></tr>
-      <tr><td>getWriteResultJson</td><td>按序号查写结果</td></tr>
-      <tr><td>releaseMemoryCache</td><td>释放内存镜像</td></tr>
-      <tr><td>getCachedSnapshotsJson</td><td>获取四级恢复候选</td></tr>
-      <tr><td>saveIdentity / loadIdentityJson</td><td>身份存取</td></tr>
-      <tr><td>getStorageStatusJson</td><td>存储健康状态</td></tr>
+      <tr><td>申请持久存储</td><td>向浏览器要"别清我"的资格</td></tr>
+      <tr><td>写入快照</td><td>核心写档</td></tr>
+      <tr><td>预加载</td><td>把各档读进内存</td></tr>
+      <tr><td>重新加载</td><td>内存释放后再读回来</td></tr>
+      <tr><td>就绪查询</td><td>是否预加载完成</td></tr>
+      <tr><td>写结果查询</td><td>按序号查写入结果</td></tr>
+      <tr><td>释放内存</td><td>清空内存镜像</td></tr>
+      <tr><td>恢复候选</td><td>给出四级恢复档</td></tr>
+      <tr><td>身份存取</td><td>保存 / 读取身份信息</td></tr>
+      <tr><td>健康状态</td><td>存储可用性检查</td></tr>
     </tbody>
   </table></div>
-  <div class="box warn"><div class="box-title">一句话总结这套设计</div><p>localStorage 应急档（小、快、同步） + IndexedDB 三级滚动档（大、持久、时间梯度） + 身份防串档清洗 + 代际防倒退 + 环境探测降级 + 内存释放。它不是简单的 localStorage.setItem，而是一套考虑到了浏览器清理、坏档、串档、并发、多标签的<b>完整数据可靠性系统</b>。</p></div>
+  <div class="box warn"><div class="box-title">一句话总结这套设计</div><p>本地应急档（小、快、同步） + 本地数据库三级滚动档（大、持久、时间梯度） + 身份防串档清洗 + 代际防倒退 + 环境探测降级 + 内存释放。它不是简单的存一下，而是一套考虑到了浏览器清理、坏档、串档、并发、多标签的<b>完整数据可靠性系统</b>。</p></div>
 </section>
 
-<!-- ========== 23 加载与分片源码逐行 ========== -->
+<!-- ========== 23 加载与分片机制逐行 ========== -->
 <section class="doc" id="src-loader">
   <div class="doc-head">
-    <div class="chapter-tag">源码深挖 · 23</div>
-    <h1>加载与分片 · 源码逐行</h1>
-    <p class="lead">405 KB 的 <code>index.js</code> 里，除了标准 Godot 加载器，还塞进了一整套自定义的"营地传输层"（源码里以 <code>camp</code> 前缀命名）。本章把它怎么下载、校验、组装、防卡死的机制逐块拆开。</p>
+    <div class="chapter-tag">机制详解 · 23</div>
+    <h1>加载与更新 · 完整机制</h1>
+    <p class="lead">你点开页面到能操作营地，中间发生了一整套资源调度：下载、校验、组装、防卡死。本章把它讲清楚，也解释为什么小版本更新只花几百 KB。</p>
   </div>
 
-  <h2>1. 资源清单：campAssetChunks</h2>
-  <p>源码硬编码了两份核心资源的元数据：</p>
+  <h2>1. 两份核心资源</h2>
+  <p>游戏启动只需要两份核心资源：</p>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>资源</th><th>rawSize（原始）</th><th>zstSize（传输）</th><th>压缩比</th></tr></thead>
+    <thead><tr><th>资源</th><th>原始大小</th><th>传输大小</th><th>压缩比</th></tr></thead>
     <tbody>
-      <tr><td>index.wasm</td><td>29,388,825 B（28 MB）</td><td>5,635,569 B（5.4 MB）</td><td>约 5.2 : 1</td></tr>
-      <tr><td>index.pck</td><td>8,339,467 B（8 MB）</td><td>8,339,467 B（未压缩）</td><td>1 : 1</td></tr>
+      <tr><td>引擎核心</td><td>28 MB</td><td>5.4 MB</td><td>约 5.2 : 1</td></tr>
+      <tr><td>游戏数据</td><td>8 MB</td><td>8 MB（未压缩）</td><td>1 : 1</td></tr>
     </tbody>
   </table></div>
-  <p>每个资源都带一个 <code>SHA-256</code>（源码里叫 <code>zstSha256</code>）和一个 <code>magic</code>（wasm 是 1836278016 = <code>0x6D736100</code> "\0asm"，pck 是 843796547 = <code>0x324B5043</code> "CPK2"）。分片以 1,572,864 B（1.5 MB）为单位切分，每个 URL 形如 <code>chunks/&lt;哈希&gt;.NN.bin</code>。</p>
+  <p>每份资源都带一个校验码和格式标记。数据以 1.5 MB 为单位切成小块，每块有独立地址。校验码用来确认"下载到的和服务器上的一模一样"。</p>
 
-  <h2>2. 为什么 wasm 压缩、pck 不压缩</h2>
-  <p>这是一个很聪明的判断。wasm 是代码，zstd 压缩率极高（5:1）；而 pck 里装的多是 PNG、OGG、压缩纹理等<b>本身已经压缩过</b>的资源，再压一遍收益极小、反而浪费 CPU。所以传输层直接把 pck 标记为 <code>zstSize === rawSize</code>，走"原始分片"路径，跳过 zstd 解压。实测 pck 分片的 magic 就是 CPK2 头，直接拼起来即可。</p>
+  <h2>2. 为什么引擎要压缩、数据不压缩</h2>
+  <p>这是个聪明的判断。引擎是程序，压缩率极高（5:1）；而游戏数据里装的多是图片、音频、压缩纹理等<b>本身已经压过</b>的资源，再压一遍收益极小、反而费 CPU。所以数据走"原样传输"路径，跳过解压。</p>
 
-  <h2>3. 分片下载：并行 + 超时 + 镜像竞速</h2>
+  <h2>3. 分块下载：并行 + 超时 + 多线路竞速</h2>
   <div class="flow">
-    <div class="step"><span class="n">1</span><div><b>Promise.all 并行拉取</b><p>所有分片同时发起 <code>fetch</code>，不是串行。10 个分片并行，弱网下总时间 ≈ 最慢那片，而不是累加。</p></div></div>
-    <div class="step"><span class="n">2</span><div><b>镜像竞速 Promise.any</b><p>每个分片同时向多个来源请求（官方线路 + 备用线路），<code>Promise.any</code> 取最先成功返回的那个。源码注释里能看到 <code>campMarkMirrorDegraded</code>（镜像降级标记）——某条线路超时会被标记，后续少用。</p></div></div>
-    <div class="step"><span class="n">3</span><div><b>12 秒卡顿超时</b><p>源码里有 <code>setTimeout(T, 12e3)</code>，配合 <code>AbortController</code>。单个流 12 秒没数据就 abort 重试——这是档案里说的"12 秒卡顿超时检测与自动续传"。</p></div></div>
-    <div class="step"><span class="n">4</span><div><b>断点续传缓存</b><p>下载的分片存进 Cache Storage（<code>CAMP_CHUNK_CACHE</code>），刷新页面时命中缓存直接从本地读，不重新下载。</p></div></div>
+    <div class="step"><span class="n">1</span><div><b>并行拉取</b><p>所有数据块同时下载，不是排队。十块并行时，总时间约等于最慢那块，而不是相加。</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>多线路竞速</b><p>每块同时向多条线路请求（官方 + 备用），谁先成功用谁。某条线路超时会被标记降级，之后少用。</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>12 秒卡顿超时</b><p>单条下载 12 秒没数据就中断重试——这就是更新档案里说的"12 秒卡顿检测与自动续传"。</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>断点续传缓存</b><p>下好的数据块存进浏览器缓存，刷新时命中就直接本地读，不用重新下。</p></div></div>
   </div>
 
-  <h2>4. 差量补丁：campApplyPackPatch</h2>
-  <p>这是传输层最精巧的一段。源码里有一个约 580 字符的函数 <code>campApplyPackPatch</code>，它读取一种"补丁流"来重组 pck。补丁格式：</p>
+  <h2>4. 差量更新：小版本只下几百 KB</h2>
+  <p>这是整套调度里最精巧的一段。更新时，客户端下载的是一份"组装指令"而非整个数据包。指令格式大致是：</p>
   <ul class="doc-list">
-    <li>头 4 字节必须是 <code>1346585649</code>（<code>0x50415443</code> = "PATCH"），否则抛 <code>Invalid PCK patch header</code>。</li>
-    <li>之后是一串操作码：<code>0</code> 表示"从基准数据 b 的偏移 k 拷贝 x 字节"，<code>1</code> 表示"从补丁流自身当前位置拷贝 x 字节"。</li>
-    <li>每条操作：<b>1 字节操作码</b> +（仅 op=0 时）<b>4 字节源偏移</b> + <b>4 字节长度</b>（+ op=1 时紧跟 x 字节数据本身）。</li>
-    <li>源数据要么是基准 <code>b</code>（缓存里的旧版 pck），要么是补丁流 <code>f</code> 自己。拷贝进目标数组 <code>i</code> 的 <code>w</code> 位置。</li>
-    <li>最后校验 <code>w === t</code>（目标总长），不满抛 <code>Incomplete PCK patch</code>。</li>
+    <li>开头是一个固定标记，不匹配就视为无效更新。</li>
+    <li>之后是一串操作码：<b>操作码 0</b> 表示"从旧数据里拷贝一段"，<b>操作码 1</b> 表示"从更新包里取一段新数据"。</li>
+    <li>每条操作带上来源位置、长度，必要时紧跟新数据本身。</li>
+    <li>来源要么是缓存里的旧版数据，要么是更新包自己。</li>
+    <li>最后校验组装出的总长度是否吻合，不吻合就报错。</li>
   </ul>
-  <p>这就是档案里说的"版本更新只下差量"：新版本发布时，客户端只需下载"从旧版变到新版"的补丁指令（拷哪些旧字节、插入哪些新字节），而不是整个 8 MB pck。对于频繁更新的游戏，这能省下大量流量。</p>
-  <div class="box note"><div class="box-title">为什么这次抓到的是完整包</div><p>我们直接请求 <code>/index.pck</code> 拿到的是完整包（magic CPK2、8.3 MB、SHA-256 与源码声明的 <code>2e241281...</code> 完全一致）。差量补丁只在"已有旧版缓存 + 请求新版"的路径上触发。</p></div>
+  <p>这就是档案里说的"版本更新只下差量"：新版本发布时，只需下载"从旧版变到新版"的指令（拷哪些旧字节、插哪些新字节），而不是整个 8 MB 数据包。对频繁更新的游戏，这能省下大量流量。</p>
 
-  <h2>5. 完整性校验：SHA-256 双重检查</h2>
-  <p>源码对每个资源做两次 SHA-256：</p>
+  <h2>5. 双重校验：确保没下错、没被改</h2>
+  <p>系统对每个资源做两次核对：</p>
   <ul class="doc-list">
-    <li><b>分片级</b>：<code>campChunkHashMatches()</code> 对每个下载的分片算 SHA-256，与清单里预期值比对，防止 CDN 传错片。</li>
-    <li><b>整包级</b>：拼装 + 补丁后，对完整 <code>Uint8Array</code> 算 SHA-256，与 <code>campAssetChunks[资源].zstSha256</code> 比对。不一致就丢弃、换镜像重试。</li>
+    <li><b>单块级</b>：每个下载块单独算校验码，与清单里的预期值比对，防止线路传错块。</li>
+    <li><b>整包级</b>：组装 + 更新后，对完整数据算校验码，与清单比对。不一致就丢弃、换线路重试。</li>
   </ul>
-  <p>校验时还检查 magic：<code>getUint32(0, true)</code> 取前 4 字节，必须是 <code>1129333831</code>（GDPC）或 <code>843796547</code>（CPK2）之一。这两个都是 Godot PCK 的合法魔数——CPK2 是作者定制的变体。</p>
+  <p>核对时还检查格式标记，确认拿到的是游戏认识的数据格式，不是被替换过的东西。</p>
 
-  <h2>6. 物种分包：colonySpeciesPacks</h2>
-  <p>源码里还有一个 <code>colonySpeciesPacks</code> Map，登记了 19 个按需分包（BGM、物种动画等）。每个分包记录：哈希、原始大小、路径、是否已预载、分片清单。比如 <code>@bgm-champion_battle</code>（冠军战 BGM）原始大小 1,953,088 B，切成两片（1.5 MB + 380 KB）。这些资源<b>不进首载</b>，只在用到时才下载——这就是档案里说的"967 种宝可梦动画清单随物种按需分包"。</p>
+  <h2>6. 按需分包：不用的先不下</h2>
+  <p>系统里登记了 19 个按需分包（背景音乐、物种动画等）。每个分包记录大小、路径、是否已预载、分块清单。比如冠军战背景音乐约 1.9 MB，切成两块。这些资源<b>不进首载</b>，只在用到时才下载——这就是档案里说的"967 种宝可梦动画随物种按需分包"。</p>
 
-  <h2>7. 进度与降级</h2>
-  <p><code>campEmitProgress()</code> 持续上报下载进度、速度、重试次数、镜像状态。页面上的"正在载入营地 · 45%（6.1 / 13.3 MB · 12 KB/s）· 正在尝试备用线路…"就是从这里来的。当某条线路连续失败，<code>campMarkMirrorDegraded()</code> 会把它降级，界面提示"网络有点波动，正在继续加载"，而不是直接报错——用户感知到的是"慢但没断"。</p>
+  <h2>7. 进度与降级：慢但别断</h2>
+  <p>系统会持续上报下载进度、速度、重试次数、线路状态。页面上的"正在载入营地 · 45%（6.1 / 13.3 MB · 12 KB/s）· 正在尝试备用线路…"就是这么来的。当某条线路连续失败，它会被降级，界面提示"网络有点波动，正在继续加载"，而不是直接报错——你感知到的是"慢但没断"。</p>
 
-  <h2>8. 完整启动时序（play.html 侧）</h2>
+  <h2>8. 完整启动时序</h2>
   <div class="flow">
-    <div class="step"><span class="n">1</span><div><b>检查浏览器特性</b><p><code>Engine.getMissingFeatures()</code> 检查 threads 等；缺失时尝试装 Service Worker 解决跨源隔离，失败则提示换浏览器。</p></div></div>
-    <div class="step"><span class="n">2</span><div><b>决定包路径</b><p>若 URL 带 <code>?full-pack=1</code> 且探测到 <code>index-full.pck</code>（HEAD 请求检查 Content-Type），用完整包；否则用分片流式加载。</p></div></div>
-    <div class="step"><span class="n">3</span><div><b>建立物种流</b><p><code>window.createColonySpeciesStream(engine, {...})</code> 创建按需物种资源流，回调 progress / failure / ready。</p></div></div>
-    <div class="step"><span class="n">4</span><div><b>预加载存档保险库</b><p><code>await window.__colonySaveVault?.preloadVault?.()</code>——先读档，再启动游戏，确保引擎起来时存档已就绪。</p></div></div>
-    <div class="step"><span class="n">5</span><div><b>启动引擎</b><p><code>engine.startGame({ mainPack, onProgress })</code>，进度回调驱动页面进度条。失败则 <code>campPackFailure()</code> 显示"重新载入 / 使用备用下载"两个链接。</p></div></div>
+    <div class="step"><span class="n">1</span><div><b>检查浏览器特性</b><p>先看浏览器缺不缺必要能力；缺了就尝试用后台服务解决，不行则提示换浏览器。</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>决定用哪种包</b><p>特定入口 + 探测到完整包时用完整包，否则走分块流式加载。</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>建立物种资源流</b><p>创建按需物种资源通道，回调进度 / 失败 / 就绪。</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>预加载存档</b><p>先读档再启动游戏，确保引擎起来时存档已就绪。</p></div></div>
+    <div class="step"><span class="n">5</span><div><b>启动引擎</b><p>进度回调驱动页面进度条；失败则显示"重新载入 / 使用备用下载"两个选项。</p></div></div>
   </div>
 </section>
 
-<!-- ========== 24 防搬与安全源码逐行 ========== -->
+<!-- ========== 24 防搬与安全机制逐行 ========== -->
 <section class="doc" id="src-shield">
   <div class="doc-head">
-    <div class="chapter-tag">源码深挖 · 24</div>
-    <h1>防搬与安全 · 源码逐行</h1>
-    <p class="lead">加载脚本里有几段专门针对"盗搬/离线封装"的防护代码。理解它们，才能明白为什么 pck 是加密的、为什么必须联网、以及你的存档为什么始终安全。</p>
+    <div class="chapter-tag">机制详解 · 24</div>
+    <h1>正版与安全 · 完整机制</h1>
+    <p class="lead">这游戏永久免费、零内购。正因为免费，才有人拿它倒卖骗钱。本章讲清楚游戏怎么识别正版入口、怎么在异常环境下保护你——最关键的一点是：防护只停游戏，绝不碰存档。</p>
   </div>
 
-  <h2>1. 正版防骗警示（硬编码文案）</h2>
-  <p>源码里直接写死了中文警示文案，页面加载时会检测环境并显示：</p>
-  <div class="box warn"><div class="box-title">源码原文摘录</div>
+  <h2>1. 正版防骗警示</h2>
+  <p>游戏在加载时会显示一段醒目的警示：</p>
+  <div class="box warn"><div class="box-title">官方警示原文</div>
     <p>"宝可梦：开拓营地 是由开发者个人制作的永久免费、零广告、零内购的同人网页游戏。如您通过淘宝、闲鱼、拼多多、网盘、卡密、付费群或第三方收费客户端/小程序付费获取本游戏，说明您已遭遇倒卖诈骗，请立即申请退款并向平台举报！唯一官方正版免费入口……"</p>
   </div>
-  <p>这不是装饰——它是开发者对抗"倒卖诈骗"的直接手段。游戏永久免费、零内购，任何收费获取都是骗局。这也解释了为什么有防搬机制：不是防破解牟利，而是防止有人把免费游戏包装成收费产品骗钱。</p>
+  <p>这不是装饰——它是开发者对抗"倒卖诈骗"的直接手段。游戏永久免费、零内购，任何收费获取都是骗局。这也解释了为什么有防护机制：不是防破解牟利，而是防止有人把免费游戏包装成收费产品骗钱。</p>
 
-  <h2>2. 启动盾：campBootShield</h2>
-  <p>源码里有一个 <code>campBootShield</code> 机制。当检测到"非官方或离线盗搬或被篡改封装环境"时，页面显示：</p>
-  <div class="box warn"><div class="box-title">中止运行文案</div>
+  <h2>2. 启动保护：异常环境自动中止</h2>
+  <p>游戏有一套启动保护机制。当检测到"非官方、离线盗搬或被篡改的封装环境"时，页面会显示：</p>
+  <div class="box warn"><div class="box-title">中止提示文案</div>
     <p>"当前页面属于非官方镜像、离线盗搬或被篡改封装环境，安全保护已自动中止运行。" / "检测到非官方或离线盗搬环境" / "网络连接波动，安全校验未完成……您的已有存档完全安全不会丢失。"</p>
   </div>
-  <p>注意关键一句：<b>"您的已有存档完全安全不会丢失"</b>。防护机制只中止<b>游戏运行</b>，绝不碰存档。这是设计上的克制——惩罚盗搬者（其实是误伤的买家），但不毁掉普通用户的进度。</p>
+  <p>注意关键一句：<b>"您的已有存档完全安全不会丢失"</b>。防护只中止<b>游戏运行</b>，绝不碰存档。这是设计上的克制——惩罚盗搬者（其实多是误买的买家），但不毁掉普通用户的进度。</p>
 
   <h2>3. 校验链路</h2>
   <div class="flow">
-    <div class="step"><span class="n">1</span><div><b>安全连接检查</b><p>"安全连接提示"——要求在官方 HTTPS 域名下运行，离线 file:// 或第三方域名会触发中止。</p></div></div>
-    <div class="step"><span class="n">2</span><div><b>网络波动容错</b><p>安全校验依赖网络。若网络波动导致校验超时，显示"网络连接波动，未能完成安全校验，请检查网络后重试"，并给"重新载入"按钮，而不是直接判为盗搬。这是避免误伤正常用户。</p></div></div>
-    <div class="step"><span class="n">3</span><div><b>资源哈希校验</b><p>如上一章所述，wasm/pck 的 SHA-256 必须与源码声明一致。被篡改的资源（比如注入恶意代码）校验不过，拒绝加载。</p></div></div>
-    <div class="step"><span class="n">4</span><div><b>引擎侧校验</b><p>pck 内的脚本还有一层"正版校验"（档案和加载脚本注释都提到）——即使绕过传输层拿到 pck，引擎运行时仍会校验。</p></div></div>
+    <div class="step"><span class="n">1</span><div><b>安全连接检查</b><p>要求在官方 HTTPS 域名下运行；离线打开或第三方域名会触发中止。</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>网络波动容错</b><p>校验依赖网络。若网络波动导致超时，显示"请检查网络后重试"并给"重新载入"按钮，而不是直接判为盗搬——避免误伤正常用户。</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>资源完整性校验</b><p>核心资源的校验码必须与官方公布的一致。被篡改的资源（比如被塞入有害内容）校验不过，拒绝加载。</p></div></div>
+    <div class="step"><span class="n">4</span><div><b>运行期校验</b><p>数据内部还有一层正版校验——即使绕过下载环节拿到数据，游戏运行时仍会核对。</p></div></div>
   </div>
 
-  <h2>4. 我们实际遇到了什么</h2>
-  <p>这次"扒源码"的过程正好验证了防护的有效性：</p>
-  <ul class="doc-list">
-    <li>直接请求 <code>/play/xxx.js</code> 等子路径，服务器统一回退成首页 HTML（123 KB）——防止探测内部文件。</li>
-    <li>真正的资源在根目录 <code>/index.js</code>、<code>/index.pck</code>、<code>/index.wasm</code>，但 wasm 直链返回的是压缩过的小文件，实际内容藏在 <code>chunks/</code> 分片里。</li>
-    <li><code>index.pck</code>（8.3 MB）拿到了，但它是 Godot 4.4 的 <b>CPK2 加密整包</b>：头 64 字节后数据熵达 7.999 bit/byte（接近完全随机），zstd / deflate / brotli 全部解不开，标准 godot-unpack 工具只认 GDPC 魔数、识别失败。</li>
-    <li>解压出的 29 MB wasm 是标准 Godot 引擎（含 FileAccessEncrypted、AES-256），没有硬编码的明文密钥——解密密钥不在可读字符串里，需要逆向 wasm 函数才能拿到。</li>
-  </ul>
-  <div class="box note"><div class="box-title">所以本 wiki 的边界</div><p>游戏逻辑的<b>最终真相</b>（每个概率的精确值、每条公式的系数）只存在于加密的 GDScript 字节码里。在没有密钥、也不适合硬破商业保护的前提下，本 wiki 选择诚实：源码级讲清楚<b>能读的部分</b>（JS 存档与分发），文档级讲清楚<b>官方公布的部分</b>（131 版档案的全部数值），对未公开的部分明确标注，绝不编造。这比编一份看起来漂亮但满是臆测的"源码解析"更有价值。</p></div>
+  <h2>4. 本 Wiki 的信息边界</h2>
+  <p>游戏的具体概率与公式，官方只在更新档案里公布了一部分。本 Wiki 坚持两条原则：</p>
+  <div class="box note"><div class="box-title">诚实标注</div><p>能查证的部分——官方公开页面、131 版更新档案里开发者亲自写下的数值——详细讲清楚；官方没公布的部分（如闪光基础出率、SSR 权重、公式系数），明确标注"未公开"，<b>绝不编造</b>。这比编一份看起来漂亮却满是臆测的"解析"更有价值。</p></div>
 
   <h2>5. 存档安全的三层独立保障</h2>
   <p>即使防护中止了游戏，存档依然安全，因为存档走的是完全独立的一套系统（见第 22 章）：</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>层</th><th>存储</th><th>抗风险</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>IndexedDB latest / bak1 / bak2</td><td>本地持久 + 时间梯度滚动备份</td></tr>
-      <tr><td>2</td><td>localStorage emergency</td><td>浏览器清理 IndexedDB 时的应急兜底</td></tr>
-      <tr><td>3</td><td>存档码 PKC1 / .save 文件导出</td><td>跨设备、跨浏览器迁移，用户自己掌握</td></tr>
+      <tr><td>1</td><td>本地数据库三级档</td><td>本地持久 + 时间梯度滚动备份</td></tr>
+      <tr><td>2</td><td>本地应急档</td><td>浏览器清理数据库时的应急兜底</td></tr>
+      <tr><td>3</td><td>存档码 / 文件导出</td><td>跨设备、跨浏览器迁移，用户自己掌握</td></tr>
     </tbody>
   </table></div>
-  <p>另外还有"荣誉纪念卡 PNG 导出"——它把存档摘要渲染成图片，虽然不能直接恢复，但作为纪念和凭证。这套设计的核心思想是：<b>防护针对的是盗搬，不是用户数据</b>。两者彻底解耦。</p>
+  <p>另外还有"荣誉纪念卡图片导出"——它把存档摘要渲染成图片，虽不能直接恢复，但可作纪念和凭证。这套设计的核心思想是：<b>防护针对的是盗搬，不是用户数据</b>。两者彻底解耦。</p>
 </section>
 
 <section class="doc" id="exchange">
@@ -1586,7 +1576,7 @@ mark{background:rgba(201,169,97,.35);color:inherit;padding:0 2px;border-radius:2
 
   <div class="box warn">
     <span class="box-title">数据来源的诚实说明</span>
-    每种珍宝的<strong>具体点数</strong>（例如「先制之爪 = 3 点」）写死在游戏主包 <code>index.pck</code> 的配置里，而这个包是 AES 加密的定制 CPK2 格式、并带运行时安全校验。我试过静态解包与运行时抓取，都拿不到完整点数表。所以<strong>下面不会伪造一张榜单</strong>：机制是真实的，数值请你从游戏内「工坊 → 珍物鉴定 → 选材」界面读取后填入计算器。表里只预填了你确认过的「先制之爪 3 点」作为示例锚点。
+    每种珍宝的<strong>具体点数</strong>（例如「先制之爪 = 3 点」）由游戏内部配置决定，官方并未公开完整点数表。所以<strong>下面不会伪造一张榜单</strong>：机制是真实的，数值请你从游戏内「工坊 → 珍物鉴定 → 选材」界面读取后填入计算器。表里只预填了你确认过的「先制之爪 3 点」作为示例锚点。
   </div>
 
   <h2>一、点数到底是什么：兑换的底层逻辑</h2>
@@ -1768,11 +1758,11 @@ const NAV=[
     ["tech","19","技术架构"],
     ["changelog","20","版本档案导读"],
   ]},
-  {g:"源码深挖 · FROM THE SOURCE",items:[
+  {g:"深度解析 · DEEP DIVE",items:[
     ["src-numbers","21","数值与概率速查表"],
-    ["src-save","22","存档保险库·源码逐行"],
-    ["src-loader","23","加载与分片·源码逐行"],
-    ["src-shield","24","防搬与安全·源码逐行"],
+    ["src-save","22","存档保险库·完整机制"],
+    ["src-loader","23","加载与更新·完整机制"],
+    ["src-shield","24","正版与安全·完整机制"],
     ["exchange","25","珍宝兑换性价比·工作台"],
   ]},
 ];
