@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附G 道馆全阵容 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="道馆全阵容 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="a7">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="a7"><span class="n">附G</span>九地区道馆全阵容（129 场）</h1>
+<div class="lead">这份名单是从游戏运行时读出来的原始数据：9 个地区、<b>129 个关卡</b>，每一场都带对手名字、类型（馆主 / 四天王 / 冠军）和队伍（宝可梦 + 等级）。来源是游戏内的对战数据表，不是攻略站抄的。</div>
+<div class="searchbox">
+  <input id="gymQ" type="search" placeholder="搜对手或宝可梦，例如 小霞 / 大岩蛇" autocomplete="off">
+  <span class="cnt" id="gymC">129 场</span>
+</div>
+<div id="gymBox"></div>
+<h2>怎么用</h2>
+<ul>
+<li><b>备队</b>：先看对手队伍的最高等级，那就是本场的等级上限（v1.4.25：每场按对手全队最高等级限制我方）。</li>
+<li><b>克制</b>：把对手的宝可梦名拿去「附A 伙伴索引」查属性，再决定带谁。</li>
+<li><b>连战</b>：四天王与冠军属于连战，注意场间补给（联盟便当可给至多两位伙伴各回 12% 生命）。</li>
+</ul>
+<div class="note">少数关卡（如合众三曜道馆的三位馆主）在数据里是分支结构，队伍字段为空，标了「阵容数据待补」。其余 120 多场都是完整队伍。</div>
+
+<div class="chapnav"><a href="a6.html">← 附F 概率总表</a><a href="a8.html">附H 道具图鉴 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/gyms-data.js"></script><script src="assets/gyms.js"></script>
+</body>
+</html>
