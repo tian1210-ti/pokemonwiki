@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附H 道具图鉴 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="道具图鉴 · 宝可梦开拓营地玩家手册">
+<meta name="theme-color" content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="a8">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="a8"><span class="n">附H</span>道具图鉴（运行时读出）</h1>
+<div class="lead">145 件道具的原始数据：名称、英文名、分类、稀有度、来源渠道、完整中文说明。同样是从游戏内存里读出来的，不是照抄攻略。</div>
+<div class="searchbox">
+  <input id="itemQ" type="search" placeholder="搜道具名或说明，例如 薄荷 / PP / 膏药" autocomplete="off">
+  <select id="itemCat" style="padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);color:var(--ink);font-family:inherit"></select>
+  <span class="cnt" id="itemC">145 件</span>
+</div>
+<div id="itemBox"></div>
+<h2>数据里能看出的三件事</h2>
+<ol>
+<li><b>学习器占大头</b>：101 张招式学习器，每张都绑定了机器编号与招式，所以「哪张机器教哪招」可以精确查。</li>
+<li><b>稀有度是分层的</b>：common / uncommon / rare / legendary 四档，膏药与 PP 极限提升剂属于最高一档。</li>
+<li><b>来源决定获取方式</b>：<code>machine</code> 是招式机、<code>workshop</code> 是工坊回礼、<code>ladder</code> 是天梯币兑换。同一件道具可能有多条来源。</li>
+</ol>
+<div class="note">这一页只包含「道具」表（145 件）。工坊的 610 种<b>材料</b>是另一张表，需要在游戏里打开工坊选材页才会加载进内存——那一页的点数表还没读到，附录 E 仍标「待更新」。</div>
+
+<div class="chapnav"><a href="a7.html">← 附G 道馆全阵容</a><a href="index.html">回首页 →</a></div>
+  </main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/items-data.js"></script><script src="assets/items.js"></script>
+</body>
+</html>
