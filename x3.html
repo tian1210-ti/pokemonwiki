@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专题 营地一建好很多事就定了 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="存档里存着随机数状态（seed / frontier.rng / next），这就是「读档大法没用」的原因。这一页讲清机制、哪些读档有用、以及和闪光率的关系。">
+<meta name="theme-color" content="#fffef9"> content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/toc.css">
+<link rel="stylesheet" href="assets/species.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
+</head>
+<body data-page="x3">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="x3"><span class="n">专题</span>营地一建好，很多事就定了</h1>
+<nav id="pagetoc" aria-label="本页目录">
+  <div class="pt-h">本页目录 <span class="pt-n">7 节</span></div>
+  <ol><li><a href="#h-e4b880e38081">一、存档里能直接看到的四样东西</a></li><li><a href="#h-e4ba8ce38081">二、这套机制长什么样（用大白话）</a></li><li><a href="#h-e4b889e38081">三、所以哪些「读档」有用，哪些没用</a></li><li><a href="#h-e59b9be38081">四、和闪光率是什么关系</a></li><li><a href="#h-e4ba94e38081">五、哪些「随机」是真的每次重算</a></li><li><a href="#h-e585ade38081">六、还没搞清楚的部分</a></li><li><a href="#h-e4b883e38081">七、这条规则怎么用</a></li></ol>
+</nav>
+<div class="lead">这条以前是玩家口口相传的经验：<b>营地创建的那一刻，后面会发生什么就已经算好了</b>——哪只神兽第几个来、来的那一趟是不是闪光，刷新页面改不了。现在有更硬的证据了：<b>打开存档就能看见随机数状态被存了下来</b>。这一页把证据、结论和用法讲清楚，也把还没搞清楚的地方标出来。</div>
+
+<h2 id="h-e4b880e38081">一、存档里能直接看到的四样东西</h2>
+<p>游戏把营地存成一个压缩文件（约 44 KB，解开后约 290 KB），里面有一组字段是「随机数状态」：</p>
+<div class="tw"><table>
+<thead><tr><th>字段</th><th>它是干什么的</th><th>观察到的现象</th></tr></thead>
+<tbody>
+<tr><td><b>seed</b><br><span style="font-size:12px;color:var(--ink3)">种子</span></td><td>整份营地的随机数起点</td><td>同一份营地的 6 份备份（主档 + 3 份滚动 + 2 份恢复点）里，这个值<b>完全相同</b></td></tr>
+<tr><td><b>remainder</b><br><span style="font-size:12px;color:var(--ink3)">余数</span></td><td>随机数生成器的进度余量</td><td>会随存档变化</td></tr>
+<tr><td><b>frontier.rng</b><br><span style="font-size:12px;color:var(--ink3)">边境随机数状态</span></td><td>单独一套随机数，专门管岛上的事件（地震、陨石、雷火、龙卷、潮汐、裂隙、月相）</td><td>独立于上面那个 seed，<b>每次存盘都会被写进去</b></td></tr>
+<tr><td><b>frontier.next</b><br><span style="font-size:12px;color:var(--ink3)">下次事件时间</span></td><td>下一次事件在哪个时刻发生</td><td><b>提前算好并保存</b>，不是每次重新摇</td></tr>
+</tbody></table></div>
+
+<div class="note"><b>这就是「读档大法没用」的真正原因。</b>不是概率低，而是<b>结果不是当场摇出来的</b>——生成器跑到哪儿了，都记在存档里。存档不变，跑出来的东西就不变。</div>
+
+<h2 id="h-e4ba8ce38081">二、这套机制长什么样（用大白话）</h2>
+<ol>
+<li><b>开营地时抽一个种子</b>，之后所有跟随机有关的东西，都从这一个数往后滚。</li>
+<li><b>每滚一次，把「滚到哪儿了」写进存档</b>。所以读档不是「重来一次抽奖」，而是<b>把抽奖机倒回原来的位置</b>。</li>
+<li><b>下一次的时刻是提前算好的</b>。存档里直接写着「下一个事件在游戏时间约 10771 秒」，到点就发生。</li>
+<li><b>岛上的事件单独一套随机数</b>（frontier.rng），和营地日常那套分开。这就是为什么营地怎么折腾，岛上的节奏看起来是独立的。</li>
+</ol>
+
+<h2 id="h-e4b889e38081">三、所以哪些「读档」有用，哪些没用</h2>
+<div class="tw"><table>
+<thead><tr><th>你想干的事</th><th>读档有用吗</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>让这次来得改成闪光</td><td><b>没用</b></td><td>随机数状态写死在存档里，读档只是回到同一个位置</td></tr>
+<tr><td>改变下一次事件的种类</td><td><b>没用</b></td><td>同上，种类也是同一个生成器跑的</td></tr>
+<tr><td>让袭击别来 / 晚点来</td><td><b>没用</b></td><td>时间点是提前算好的</td></tr>
+<tr><td>把营地状态恢复到更早</td><td><b>有用</b></td><td>回档会把整条时间线一起退回去（见 <a href="x1.html">专题 存档 × 时间</a>）</td></tr>
+<tr><td>换一个「新的开始」</td><td><b>有用</b></td><td>开新营地 = 换一个新种子 = 换整条序列</td></tr>
+</tbody></table></div>
+
+<h2 id="h-e59b9be38081">四、和闪光率是什么关系</h2>
+<p>两件事不冲突，可以同时成立：</p>
+<div class="tw"><table>
+<thead><tr><th>层面</th><th>数值 / 状态</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>野外遇闪的概率</td><td class="num">4%（会长 4.5%）</td><td>游戏界面写明的长期概率，见 <a href="a12.html">附L 游戏机制速查</a></td></tr>
+<tr><td>这一次来的是不是闪</td><td>已定</td><td>由存档里的随机数状态决定，读档改不了</td></tr>
+</tbody></table></div>
+<p>打个比方：<b>骰子在开局那一刻就已经按顺序排好了</b>，4% 说的是这一整袋骰子偏向哪边，不是「每次都能重掷」。</p>
+
+<h2 id="h-e4ba94e38081">五、哪些「随机」是真的每次重算</h2>
+<p>存档里既然存了状态，那所有随机都该是确定的。但玩家体感上有些东西「每次都不一样」，那是因为<b>它每次都真的往前走了一步</b>，而不是重新摇。分辨方法：</p>
+<ul>
+<li><b>能在游戏里提前看到下一次的</b>（比如「下一次变天」）→ 说明往后滚，不是死表。</li>
+<li><b>怎么读档都一样的</b>（神兽来访、闪光判定）→ 状态被存档锁住了。</li>
+<li><b>每次进界面看到的选项不同</b>（工坊三选一、试炼海克斯）→ 抽一次就往前走一步，所以每抽都不一样。</li>
+</ul>
+
+<h2 id="h-e585ade38081">六、还没搞清楚的部分</h2>
+<div class="note">存档能证明「状态被保存了」，但有几件事它证明不了，本站不编：<br>
+① 状态里到底是「整条来访序列」还是「每一步现算」，从存档看不出来——两种做法都会存一个 rng 值；<br>
+② 换新营地后序列会不会重复，样本不够；<br>
+③ 会长身份、阵营科技、席位这些条件会不会影响后续生成，没有定论。<br>
+如果你有对照数据（同一次开营、不同读档的结果），欢迎贴出来，本站标注来源后补上。</div>
+
+<h2 id="h-e4b883e38081">七、这条规则怎么用</h2>
+<ol>
+<li><b>别在神兽到访前反复读档</b>：白费时间，结论不会变。</li>
+<li><b>闪光访客要来就把席位腾出来</b>：它既然要来，要能接得住（席位规则见 <a href="x2.html">专题 神兽机制</a>）。</li>
+<li><b>想「重开一局」才需要新营地</b>：那是换新种子，不是刷同一个存档。</li>
+<li><b>想要更好的结果，改条件而不是改运气</b>：提升闪光率（当会长 4.5%）、把席位管好，比读档实在。</li>
+</ol>
+<div class="chapnav"><a href="x2.html">← 专题 神兽机制</a><a href="a12.html">附L 游戏机制速查 →</a></div></main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

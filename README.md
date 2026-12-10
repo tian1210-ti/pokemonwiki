@@ -1,35 +1,58 @@
-# 宝可梦：开拓营地 · 开拓者手册（多页站）
+# 宝可梦：开拓营地 · 开拓者手册
 
-纯静态站点，直接放到 GitHub Pages 即可，无需构建。
+纯静态站点，直接 push 到 GitHub Pages 即可，无需构建产物依赖（构建只是为了重新生成数据与页面）。
 
-## 上传到 https://tian1210-ti.github.io/pokemonwiki/
+## 一、站点结构
 
-1. 在 GitHub 新建仓库 `pokemonwiki`（公开）。
-2. 把本目录里的**全部文件**上传到仓库根目录（保持 `assets/` 相对结构）：
-   - `index.html`、`c01.html … c21.html`、`a1.html … a5.html`
-   - `assets/` 整个文件夹（style.css / app.js / 各页脚本与数据）
-   - `.nojekyll`（空文件，别漏，防止 Pages 忽略下划线目录）
-3. 仓库 Settings → Pages → Source 选 `Deploy from a branch` → 分支 `main`、目录 `/ (root)` → Save。
-4. 等 1 分钟，访问 https://tian1210-ti.github.io/pokemonwiki/ 。
+| 内容 | 路径 |
+|---|---|
+| 正文 21 章 | `c01.html … c21.html` |
+| 专题 | `x1.html` 存档 × 时间、`x2.html` 神兽机制 |
+| 附录 A–H | `a1` 伙伴索引（967）、`a2` 131 版档案、`a3` 数值速查、`a4` 资料来源、`a5` 珍宝图鉴、`a6` 概率总表、`a7` 道馆全阵容、`a8` 道具图鉴 |
+| 附录 I–K（新增） | `a9` 招式图鉴（101 张学习器 + 325 个道馆招式编号）、`a10` 数值自测（群攻反推攻防）、`a11` 存档导入 |
+| 伙伴详情页（新增） | `p/p0001.html … p/p1025.html`，共 967 页 |
+| 站内搜索 / 导航 | `assets/search.js`（1103 条）、`assets/nav.js`（34 条） |
+| 数据层 | `assets/pokedex-data.js`、`moves-data.js`、`species-data.js`、`gyms-data.js`、`items-data.js`、`changelog-data.js` |
+| 样式 | `assets/style.css`（原站）、`assets/species.css`（新增页补充，不覆盖原样式） |
 
-## 目录
+`sitemap.xml` 收录 1002 条 URL；`.nojekyll` 保留，防止 Pages 忽略下划线路径。
 
-- `index.html` 首页（概览 + 全书入口）
-- `c01–c21` 正文 21 章（开局、操作、世界、建造、伙伴、生存、电力、物流、培养、闪光、对战、道馆、PVP、试炼塔、岛屿日常、珍宝兑换、图鉴道具、存档、下载、工具）
-- `x1` 专题：存档 × 时间（回档对袭击 / 访客 / 每日次数的影响）
-- `x2` 专题：神兽机制（来访判定、席位、光环）
-- `a1` 伙伴索引 967 种（中文名 + 全国图鉴编号）
-- `a2` 131 版更新档案
-- `a3` 数值速查表
-- `a4` 资料来源
-- `a5` 珍宝图鉴（点数待更新）
-- `a6` 概率总表（官方数值 / 机制随机构成 / 未公布清单 + 概率小算盘）
-- `a7` 九地区道馆全阵容（129 场，含宝可梦与等级）
-- `a8` 道具图鉴（145 件，含说明 / 稀有度 / 来源）
+## 二、数据从哪来
 
-## 维护
+所有数值来自 `../research_bundle/`（游戏运行时导出的原始数据），**不抄任何攻略站**：
 
-- 改样式：`assets/style.css`
-- 改导航/章节：`assets/nav.js`
-- 改搜索索引：`assets/search.js`
-- 伙伴数据：`assets/pokedex-data.js`；版本档案：`assets/changelog-data.js`
+- `02_pokedex/names_zh.json` — 967 物种的中文名 / 图鉴号 / slug
+- `04_parsed/items.json` — 145 件道具，其中 101 张学习机带「招式 + 可学物种表」
+- `04_parsed/gyms2.json` — 9 地区 129 场道馆阵容（含等级与招式编号）
+- `01_site_capture/changelog.json` — 131 版更新档案
+
+页面上的三类标记：
+
+- <span>运行时数据</span>：直接从内存/数据表读出来的，可复查
+- <span>官方档案</span>：来自 131 版更新档案的明文
+- **本手册未取得**：确实拿不到的数字，不编、不借别的游戏的值
+
+## 三、重新生成
+
+```bash
+npm run build      # 数据层 + 967 个物种页 + 附A
+npm run extra      # 附I / 附J / 附K
+npm run patch      # a7 道馆页、a8 道具页、c19 存档页的补丁
+npm run finalize   # nav.js、search.js、首页入口
+node tools/sitemap.mjs
+npm run check      # 链接完整性 / 脚本引用 / 数据可解析
+npm run serve      # http://127.0.0.1:8788/
+npm run restore    # 回滚：恢复 originals/ 备份，删除 p/ 与新增资源
+```
+
+页面壳来自 `originals/`（原站 32 页的未改动副本），`tools/shell/` 是提取出来的头尾模板。改样式只动 `assets/style.css` 与 `assets/species.css`，不要再手改 967 个物种页。
+
+## 四、上传到 GitHub Pages
+
+1. 新建公开仓库 `pokemonwiki`。
+2. 把 `pokemonwiki/` 里的**全部内容**（含 `p/`、`sitemap.xml`、`.nojekyll`）上传到仓库根目录。
+3. Settings → Pages → Source：`Deploy from a branch` → `main` / `/ (root)` → Save。
+
+## 五、版权
+
+宝可梦相关素材版权归 Nintendo / Creatures / GAME FREAK / The Pokémon Company。本站为玩家自发整理的免费 Wiki，与原作者无隶属；游戏本体请走作者官网，站点不提供任何游戏文件。

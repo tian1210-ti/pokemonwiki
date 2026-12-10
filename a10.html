@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附J 数值自测：用群攻反推种族值 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="用地震 / 冲浪 / 放电 / 暴风 / 热风这类固定威力的群体招式，按第九世代伤害公式反推对手的攻防与速度区间。">
+<meta name="theme-color" content="#fffef9"> content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/toc.css">
+<link rel="stylesheet" href="assets/species.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
+</head>
+<body data-page="a10">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="a10"><span class="n">附J</span>数值自测：用群攻反推对手的攻防与速度</h1>
+<nav id="pagetoc" aria-label="本页目录">
+  <div class="pt-h">本页目录 <span class="pt-n">4 节</span></div>
+  <ol><li><a href="#h-e4b8bae4bb80">为什么是这几个招式</a></li><li><a href="#h-e4bca4e5aeb3">伤害公式（第九世代）</a></li><li><a href="#h-e4bca4e5aeb3">伤害反推器</a></li><li><a href="#h-e59b9be7bb84">四组数据怎么变成「种族值」</a></li></ol>
+</nav>
+<div class="lead">官方没有公开种族值，但第九世代引擎把「同属性群体招式」做成了<b>固定威力、100 命中、无随机浮动</b>。于是一场战斗里放一发地震 / 冲浪 / 放电 / 暴风 / 热风，就能<b>同时</b>测到被它打到的 2–3 只伙伴，而且这几组数据<b>与个体值、努力值、性格完全无关</b>——换谁来测，数字都一样。这一页把公式和输入摆出来，自己填。</div>
+
+<h2 id="h-e4b8bae4bb80">为什么是这几个招式</h2>
+<div class="tw"><table>
+<thead><tr><th>被击方</th><th>配招（打全场）</th><th class="num">威力</th><th>能同时覆盖</th></tr></thead>
+<tbody>
+<tr><td>水 / 飞行 / 电</td><td><b>地震</b>（地面）</td><td class="num">100</td><td>地面 · 岩石 · 钢 · 电 · 毒 · 火</td></tr>
+<tr><td>火 / 地面 / 岩石</td><td><b>冲浪</b>（水）</td><td class="num">90</td><td>水 · 地面 · 岩石 · 火</td></tr>
+<tr><td>水 / 飞行</td><td><b>放电</b>（电）</td><td class="num">80</td><td>电 · 水 · 飞行</td></tr>
+<tr><td>地面 / 草 / 格斗</td><td><b>暴风</b>（飞行）</td><td class="num">110</td><td>飞行 · 草 · 格斗 · 虫</td></tr>
+<tr><td>虫 / 草 / 钢 / 冰</td><td><b>热风</b>（火）</td><td class="num">95</td><td>火 · 草 · 虫 · 钢 · 冰</td></tr>
+</tbody></table></div>
+<p style="font-size:13px;color:var(--ink3)">地震打不到飞行与飘浮，冲浪打不到水，放电打不到地面，暴风打不到电。挑两个互不冲突的属性，一场就能覆盖三只伙伴。</p>
+
+<h2 id="h-e4bca4e5aeb3">伤害公式（第九世代）</h2>
+<div class="note" style="font-family:var(--mono);font-size:12.5px;line-height:1.9">
+伤害 = ⌊ ⌊ ⌊ (2×等级 / 5 + 2) × 威力 × 攻击 / 防御 ⌋ × 属性克制 ⌋ × 其它倍率 ⌋ + 2
+</div>
+<ul>
+<li><b>等级修正</b> = (2×等级 / 5 + 2)，Lv.50 时等于 22。</li>
+<li><b>其它倍率</b>含本系加成（STAB ×1.5）、天气、特性、携带物、会心——这些是要「控制」或「记录」的变量。</li>
+<li><b>关键</b>：群体招式的威力与命中是定值，伤害没有随机浮动，所以两次数值应当完全相等；不相等就说明有多余倍率混进来了。</li>
+</ul>
+
+<h2 id="h-e4bca4e5aeb3">伤害反推器</h2>
+<div class="tool" id="probe">
+  <div class="field">
+    <div><label>出手方（带群攻招式的那只）</label><select id="pbA"></select></div>
+    <div><label>被击方（要测的那只）</label><select id="pbB"></select></div>
+  </div>
+  <div class="field">
+    <div><label>用的招式</label>
+      <select id="pbStage">
+        <option value="ground">地震（地面 · 威力 100）</option>
+        <option value="water">冲浪（水 · 威力 90）</option>
+        <option value="electric">放电（电 · 威力 80）</option>
+        <option value="flying">暴风（飞行 · 威力 110）</option>
+        <option value="fire">热风（火 · 威力 95）</option>
+        <option value="ice">冰冻之风（冰 · 威力 55 · 必降速）</option>
+      </select>
+    </div>
+    <div><label>属性克制</label>
+      <select id="pbSide">
+        <option value="3">效果绝佳（2×）</option>
+        <option value="2" selected>一般（1×）</option>
+        <option value="1">效果不好（0.5×）</option>
+        <option value="0">没有效果（0×）</option>
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <div><label>等级（双方同级）</label><input id="pbLv" type="number" min="1" max="100" step="1" value="50"></div>
+    <div><label>被击方这一次受到的伤害</label><input id="pbHp" type="number" min="0" step="1" value="0"></div>
+  </div>
+  <div class="field">
+    <div><label>被击方防御实数值（资料卡上一项，可留空）</label><input id="pbDef" type="number" min="0" step="1" value="0"></div>
+    <div><label>我方出手方速度（顺风/围巾已算入）</label><input id="pbSpe" type="number" min="0" step="1" value="0"></div>
+  </div>
+  <div class="field">
+    <div><label>预设配对（一键换上两只）</label><select id="pbPair"></select></div>
+    <div><label>&nbsp;</label><button class="btn" id="pbRun">算一算</button></div>
+  </div>
+  <div class="out" id="pbOut">填完上面几格，点「算一算」。</div>
+  <h3>速度读法</h3>
+  <div class="out" id="pbSpeOut"></div>
+</div>
+
+<h2 id="h-e59b9be7bb84">四组数据怎么变成「种族值」</h2>
+<ol>
+<li><b>先测等级修正</b>：同一招打两只防御已知的伙伴，比例只差在防御上——这就是校准。</li>
+<li><b>再测攻击比值</b>：把「攻击 / 防御」的比值记成四组（火、水、冰、草伙伴各自吃同属性群攻的伤害）。</li>
+<li><b>速度单独夹</b>：速度在第九世代是实数值直接比较、<b>没有随机项</b>，一次先手/后手的观测就能把它夹进一个区间。</li>
+<li><b>最后才谈个体</b>：个体值只影响「同种两只之间的差」，不影响同等级同种的实测伤害，所以这几组比值<b>所有玩家可共享</b>——这也是这里只让你填伤害、不填个体值的原因。</li>
+</ol>
+<div class="note"><b>本页不做的事</b>：不编种族值。官方没给数，这里只复现公式，把输入与结果摆出来；你测出来的数就是你的数。站里另开一栏「玩家实测」由群友补填，填一条标一个来源。</div>
+<div class="chapnav"><a href="a9.html">← 附I 招式图鉴</a><a href="a11.html">附K 存档导入 →</a></div></main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+<script src="assets/pokedex-data.js"></script><script src="assets/moves-data.js"></script><script src="assets/stat-probe.js"></script>
+</body>
+</html>

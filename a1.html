@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>附A 伙伴索引（967 种） · 宝可梦开拓营地 开拓者手册</title>
-<meta name="description" content="伙伴索引（967 种） · 宝可梦开拓营地玩家手册">
-<meta name="theme-color" content="#fffef9">
+<title>附A 伙伴索引（967 种）· 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="967 种宝可梦的中文名 / 英文名 / 图鉴编号对照，每一只都能点进详情页：招式池、道馆出场、进化道具。">
+<meta name="theme-color" content="#fffef9"> content="#fffef9">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/species.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
 </head>
 <body data-page="a1">
 <div id="prog"></div>
@@ -29,7 +31,7 @@
   <aside id="rail"></aside>
   <main>
 <h1 class="sec" id="a1"><span class="n">附A</span>伙伴索引（967 种）</h1>
-<div class="lead">游戏里能遇到的宝可梦一共 967 种，下表按<b>全国图鉴编号</b>排序，中文名对照官方译名，右侧附英文名——查属性、种族值与招式池用英文名最准，游戏里认人用中文名最快。</div>
+<div class="lead">游戏里能遇到的宝可梦一共 967 种，按<b>全国图鉴编号</b>排序。每一行的名字都能点进<b>伙伴详情页</b>——那里的招式池、道馆出场和道具进化链。查属性、种族值与招式池用英文名最准，游戏里认人用中文名最快。</div>
 
 <div class="tw"><table>
 <thead><tr><th>编号段</th><th>地区</th><th>说明</th></tr></thead>
@@ -46,7 +48,14 @@
 </tbody></table></div>
 
 <div class="searchbox">
-  <input id="spQ" type="search" placeholder="输入英文名，例如 garchomp / charizard" autocomplete="off">
+  <input id="spQ" type="search" placeholder="搜中文名 / 英文名 / 编号，例如 皮卡丘 / garchomp / 0445" autocomplete="off">
+  <select id="spF" style="padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);color:var(--ink);font-family:inherit">
+    <option value="">全部 967 种</option>
+    <option value="tm">有学习器招式池</option>
+    <option value="notm">学习器表里没有它（12 种）</option>
+    <option value="gym">在道馆 / 联盟里出现过</option>
+    <option value="evo">有道具触发的进化</option>
+  </select>
   <span class="cnt" id="spC">967 种</span>
 </div>
 <div class="tw"><table id="spT">
@@ -55,15 +64,17 @@
 </table></div>
 <button class="more" id="spMore">显示更多</button>
 
+<h2>图鉴档案已补全的部分</h2>
+<div class="note">其中有 <b>268</b> 只（编号 0716 – 1024 这一段，也就是阿罗拉后半、伽勒尔、洗翠、帕洛斯与第九世代）在游戏里能直接查到完整档案：属性、性别比例、体型、「传说 / 幻之 / 悖谬宝可梦 / 究极异兽」这些分类标记，以及进化链在第几阶、由谁进化来。<b>这些伙伴的详情页顶部会多出一个「图鉴档案」区块</b>；其余伙伴（关都到阿罗拉前半）目前只有招式、道馆出场和进化道具三块，档案等以后补。</div>
 <h2>怎么用这份索引</h2>
 <ul>
-<li>两种名字都能搜：直接输入「皮卡丘」或「pikachu」都能定位。</li>
-<li>中文名按官方译名（简体）对照，个别符号保留原样，例如「尼多兰♀」「多边兽Ｚ」「属性：空」。</li>
-<li>英文名里带连字符的多是名字本身如此（如 ho-oh 凤王、mr-mime 魔墙人偶、type-null 属性：空、porygon-z 多边兽Ｚ），不是形态后缀。</li>
+<li>三种名字都能搜：中文名、英文名、图鉴编号（如 <code>0445</code>）。</li>
+<li><b>点名字进详情页</b>：那里列出这一只可学会的全部招式（来自学习器表）、它在九地区道馆里的出场（含等级与对手）、以及能触发进化的道具。</li>
+<li>带 <span class="tag">学习器 N</span> 标记的是学习器表里有记录的物种；没有的这一批（铁壳蛹、甲壳茧、盾甲茧、鲤鱼王、百变怪、未知图腾、图图犬、索侦虫、科斯莫古、科斯莫姆等 12 种）在原作里本来就没有学习器池，养成看进化后的形态。</li>
 <li>图鉴只会记录你真正收进营地的那一只；这份索引是全量清单，用来查「这游戏里到底有没有它」。</li>
 </ul>
-<div class="chapnav"><a href="x2.html">← 专题 神兽机制</a><a href="a2.html">附B 版本档案 →</a></div>
-  </main>
+<div class="chapnav"><a href="x2.html">← 专题 神兽机制</a><a href="a9.html">附I 招式图鉴 →</a></div>
+</main>
 </div>
 <nav id="dock">
   <a href="index.html"><b>🏠</b>首页</a>
@@ -78,5 +89,6 @@
 <script src="assets/search.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/pokedex-data.js"></script><script src="assets/pokedex.js"></script>
+<script src="assets/moves-data.js"></script><script src="assets/species-data.js"></script><script src="assets/pokedex.js"></script>
 </body>
 </html>

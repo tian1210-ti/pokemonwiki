@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#fffef9">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/toc.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
 </head>
 <body data-page="c19">
 <div id="prog"></div>
@@ -29,9 +31,13 @@
   <aside id="rail"></aside>
   <main>
 <h1 class="sec" id="c19"><span class="n">19</span>存档与换机</h1>
+<nav id="pagetoc" aria-label="本页目录">
+  <div class="pt-h">本页目录 <span class="pt-n">4 节</span></div>
+  <ol><li><a href="#h-e59b9be5b182">四层保护</a></li><li><a href="#h-e587a0e69da1">几条关键结论</a></li><li><a href="#h-e68da2e69cba">换机与导出</a></li><li><a href="#h-e585b3e4ba8e">关于「10 位换机码」</a></li></ol>
+</nav>
 <div class="lead">不用账号，靠浏览器本地四层备份。自动保存每 30 秒一次，切后台与关页面另有急救写入；换设备用十位换机码或导出存档文件。</div>
 
-<h2>四层保护</h2>
+<h2 id="h-e59b9be5b182">四层保护</h2>
 <div class="tw"><table>
 <thead><tr><th>层</th><th>存在哪里</th><th>作用</th></tr></thead>
 <tbody>
@@ -41,7 +47,7 @@
 <tr><td>4 · 关页急救</td><td>浏览器的轻量键值存储</td><td>关页或切后台瞬间同步写的应急副本，单份上限约 1.6 MB</td></tr>
 </tbody></table></div>
 
-<h2>几条关键结论</h2>
+<h2 id="h-e587a0e69da1">几条关键结论</h2>
 <ul>
 <li><strong>不会用旧代覆盖新代</strong>：写入前会比较进度代号，老存档的写入会被直接丢弃。</li>
 <li><strong>保存前先试读</strong>：新版在保存时会先检查这份候选存档能不能读回来，读不回就保住上一份可用进度。</li>
@@ -52,7 +58,7 @@
 <li><strong>体积优化</strong>：本地存档与换机码都做了压缩，大营地体积减少九成以上，历史存档与旧码仍然能读。</li>
 </ul>
 
-<h2>换机与导出</h2>
+<h2 id="h-e68da2e69cba">换机与导出</h2>
 <ul>
 <li>菜单里一键生成 <b>10 位换机码</b>，在新设备输入即可接回营地；码对应的是手动备份，建议换机前重新生成一次。</li>
 <li>也可以直接导出存档文件留底，清理浏览器前先导一份最稳。</li>
@@ -60,6 +66,12 @@
 </ul>
 
 <div class="warn">如果你在微信或 QQ 内置浏览器里玩，后台被系统回收的概率更高，建议切到系统浏览器打开，本地保存更稳，也支持导出纪念卡图片。</div>
+<h2 id="h-e585b3e4ba8e">关于「10 位换机码」</h2>
+<p>很多人拿到换机码（例如 <b>4470288719</b>）第一反应是「拿去查号能不能读出营地数据」。结论：<b>查不出来</b>。这是服务端的一对一映射号，本地没有任何信息，也不参与存档内容的编解码。</p>
+<ul>
+<li>要备份：用「导出一个 <code>.save</code> 文件」这一路，文件在你手里、能离线读。</li>
+<li>要喂给 Wiki：走 <a href="a11.html">附K 存档导入</a>，那一页会告诉你把自己的营地整理成清单的两条路。</li>
+</ul>
 <div class="chapnav"><a href="c18.html">← 18 图鉴与道具</a><a href="c20.html">20 下载与流畅度 →</a></div>
   </main>
 </div>

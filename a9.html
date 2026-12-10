@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附I 招式图鉴 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="101 张招式学习器的属性 / 威力 / 分类 / 可学物种，附道馆阵容里 325 个官方招式编号对照。">
+<meta name="theme-color" content="#fffef9"> content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/species.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
+</head>
+<body data-page="a9">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="a9"><span class="n">附I</span>招式图鉴：101 张学习器 + 325 个道馆招式编号</h1>
+<div class="lead">这一页把两样东西拼在一起：<b>101 张招式学习器</b>（每张对应哪招、什么属性、威力多大、哪些伙伴能学），以及道馆对手资料里出现的 <b>325 个招式编号</b>。学习器的编号与说明在 <a href="a8.html">附H 道具图鉴</a>，这一页偏「招式本身怎么用、谁能学」。</div>
+
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+  <div class="card"><b>101</b><span>学习器招式</span></div>
+  <div class="card"><b>325</b><span>道馆招式编号</span></div>
+  <div class="card"><b>955</b><span>可学学习器的物种</span></div>
+  <div class="card"><b>40+</b><span>威力 90 档群攻候选</span></div>
+</div>
+
+<h2>怎么读这张表</h2>
+<ul>
+<li><b>威力 90 的学习器最多</b>：101 张里有四十多张是 90 档。第九世代把群体招式的威力与命中做成定值、伤害<b>没有 85%–100% 的随机浮动</b>——这正是 <a href="a10.html">附J 数值自测</a> 能用它们反推攻击的原因。</li>
+<li><b>学习器学会一次就能反复教</b>：旧营地里用过、后来丢了的，也能在背包里重新找到。</li>
+<li><b>道馆招式只有编号</b>：阵容表里存的是官方招式编号（33=撞击 这种），名称没有随资源包下发。这一页能对上的就显示名字，对不上的只给编号——不是漏抄。</li>
+</ul>
+
+<h2>PP 与招式强化</h2>
+<div class="tw"><table>
+<thead><tr><th>道具</th><th class="num">效果</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>PP 提升剂</td><td class="num">+1 级</td><td>单招 PP 上限提高一级</td></tr>
+<tr><td>PP 极限提升剂</td><td class="num">升满 3 级</td><td>所有对战模式共用同一上限</td></tr>
+<tr><td>回忆招式</td><td class="num">免费</td><td>回忆不消耗道具，改完即时生效</td></tr>
+</tbody></table></div>
+
+<div class="searchbox">
+  <input id="mvQ" type="search" placeholder="搜招式名或说明，例如 十万伏特 / 沙暴 / 变化" autocomplete="off">
+  <select id="mvType" style="padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);color:var(--ink);font-family:inherit">
+    <option value="">全部属性</option><option value="Normal">一般</option><option value="Fire">火</option><option value="Water">水</option><option value="Electric">电</option><option value="Grass">草</option><option value="Ice">冰</option><option value="Fighting">格斗</option><option value="Poison">毒</option><option value="Ground">地面</option><option value="Flying">飞行</option><option value="Psychic">超能力</option><option value="Bug">虫</option><option value="Rock">岩石</option><option value="Ghost">幽灵</option><option value="Dragon">龙</option><option value="Dark">恶</option><option value="Steel">钢</option><option value="Fairy">妖精</option>
+  </select>
+  <select id="mvCls" style="padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);color:var(--ink);font-family:inherit">
+    <option value="">全部分类</option><option value="physical">物理</option><option value="special">特殊</option><option value="status">变化</option>
+  </select>
+  <span class="cnt" id="mvC">101 招</span>
+</div>
+<div id="mvBox"></div>
+<button class="more" id="mvMore">显示更多</button>
+
+<div class="note">不在学习器表里的招式编号，说明它不是 TM 招式（多为物种自带升级招）。这类目前只有编号：资源包没有把招式名下发，不是解析漏了。</div>
+<div class="chapnav"><a href="a8.html">← 附H 道具图鉴</a><a href="a10.html">附J 数值自测 →</a></div></main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+<script src="assets/pokedex-data.js"></script><script src="assets/moves-data.js"></script><script src="assets/moves.js"></script>
+</body>
+</html>

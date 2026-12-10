@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#fffef9">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/toc.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
 </head>
 <body data-page="a7">
 <div id="prog"></div>
@@ -29,13 +31,19 @@
   <aside id="rail"></aside>
   <main>
 <h1 class="sec" id="a7"><span class="n">附G</span>九地区道馆全阵容（129 场）</h1>
-<div class="lead">这份名单是从游戏运行时读出来的原始数据：9 个地区、<b>129 个关卡</b>，每一场都带对手名字、类型（馆主 / 四天王 / 冠军）和队伍（宝可梦 + 等级）。来源是游戏内的对战数据表，不是攻略站抄的。</div>
+<nav id="pagetoc" aria-label="本页目录">
+  <div class="pt-h">本页目录 <span class="pt-n">11 节</span></div>
+  <ol><li><a href="#h-e6808ee4b988">怎么用</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li><li><a href="#h-e68b9be5bc8f">招式这一列怎么读</a></li></ol>
+</nav>
+<div class="lead">这份名单直接照着游戏里的对战资料整理：9 个地区、<b>129 个关卡</b>，每一场都有对手名字、类型（馆主 / 四天王 / 冠军）和队伍（宝可梦 + 等级）。和你在道馆列表里看到的完全一致，不是攻略站互相抄的。</div>
 <div class="searchbox">
   <input id="gymQ" type="search" placeholder="搜对手或宝可梦，例如 小霞 / 大岩蛇" autocomplete="off">
+  <select id="gymReg" style="padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);color:var(--ink);font-family:inherit"></select>
   <span class="cnt" id="gymC">129 场</span>
 </div>
+<p id="gymMvStat" style="font-size:12.8px;color:var(--ink3);margin:-4px 0 10px"></p>
 <div id="gymBox"></div>
-<h2>怎么用</h2>
+<h2 id="h-e6808ee4b988">怎么用</h2>
 <ul>
 <li><b>备队</b>：先看对手队伍的最高等级，那就是本场的等级上限（v1.4.25：每场按对手全队最高等级限制我方）。</li>
 <li><b>克制</b>：把对手的宝可梦名拿去「附A 伙伴索引」查属性，再决定带谁。</li>
@@ -43,6 +51,66 @@
 </ul>
 <div class="note">少数关卡（如合众三曜道馆的三位馆主）在数据里是分支结构，队伍字段为空，标了「阵容数据待补」。其余 120 多场都是完整队伍。</div>
 
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是<b>能叫出名字</b>的招式：显示名字和威力（变化招显示 —）。颜色就是属性色，和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是<b>还没配上名字</b>的招式：游戏里这份对手资料只写了编号，没写名字。编号是官方招式号，去 <a href="a9.html">附I</a> 查不到就说明它不是学习器招式，多半是对手自己升级学的。</li>
+<li>宝可梦名字都能点，进的是伙伴详情页——那里有它能学的招式和在道馆里的出场记录。</li>
+</ul>
+<h2 id="h-e68b9be5bc8f">招式这一列怎么读</h2>
+<ul>
+<li>带颜色的胶囊是**已经对上学习器表**的招式：名字 + 威力（变化招显示 —）。属性色和 <a href="a9.html">附I 招式图鉴</a> 一致。</li>
+<li>只有 <code>#编号</code> 的胶囊是**官方招式号**：道馆阵容表里只存了数字，名称没有随资源包下发。拿这个编号去 <a href="a9.html">附I</a> 查不到，说明它不在 101 张学习器里（多为物种自带升级招）。</li>
+<li>宝可梦名字现在都能点，进的是伙伴详情页——那里有它自己的完整招式池与出场记录。</li>
+</ul>
 <div class="chapnav"><a href="a6.html">← 附F 概率总表</a><a href="a8.html">附H 道具图鉴 →</a></div>
   </main>
 </div>
@@ -58,6 +126,6 @@
 <script src="assets/nav.js"></script>
 <script src="assets/search.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/gyms-data.js"></script><script src="assets/gyms.js"></script>
+<script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/species-data.js"></script><script src="assets/gyms-data.js"></script><script src="assets/gyms.js"></script>
 </body>
 </html>

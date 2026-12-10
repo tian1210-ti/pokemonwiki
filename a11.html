@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附K 把营地整理成清单 · 宝可梦开拓营地 开拓者手册</title>
+<meta name="description" content="换机码只是一个编号，读不出营地内容；这一页给你一张抄表模板，把工坊材料点数、自己的伙伴与进度整理成清单补给手册。">
+<meta name="theme-color" content="#fffef9"> content="#fffef9">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/toc.css">
+<link rel="stylesheet" href="assets/species.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
+</head>
+<body data-page="a11">
+<div id="prog"></div>
+<header class="topbar"><div class="in">
+  <a class="logo" href="index.html" aria-label="首页">开</a>
+  <div class="brand"><b>开拓者手册</b><i>POKÉMON COLONY</i></div>
+  <div class="sw" id="searchWrap">
+    <span class="mg">🔍</span>
+    <input id="q" type="search" placeholder="搜全站：闪光 / 口粮 / 天梯…" autocomplete="off">
+    <button class="cx" id="qclr">✕</button>
+    <div id="qres"></div>
+  </div>
+  <button class="ib" id="thBtn" aria-label="主题">◐</button>
+  <button class="ib" id="tocBtn" aria-label="目录">☰</button>
+</div></header>
+<nav id="drawer"></nav>
+<div id="scrim"></div>
+<div class="shell">
+  <aside id="rail"></aside>
+  <main>
+<h1 class="sec" id="a11"><span class="n">附K</span>把你的营地整理成清单：补表从这里开始</h1>
+<nav id="pagetoc" aria-label="本页目录">
+  <div class="pt-h">本页目录 <span class="pt-n">5 节</span></div>
+  <ol><li><a href="#h-e4b880e38081">一、最想补的三张表，各要怎么抄</a></li><li><a href="#h-e4ba8ce38081">二、抄表模板（复制回去，一行一条）</a></li><li><a href="#h-e4b889e38081">三、粘进来，页面对一遍</a></li><li><a href="#h-e59b9be38081">四、抄不到的东西，别硬猜</a></li><li><a href="#h-e4ba94e38081">五、想更省事？去群里问</a></li></ol>
+</nav>
+<div class="lead">先说结论：<b>换机码只是个编号，里面没有营地数据</b>。像 <b>4470288719</b> 这样的十位码，是服务器给你那份备份贴的标签，谁拿到也读不出你的建筑和伙伴。想把自己的营地喂给手册（补材料点数、补伙伴完成度），只有一条路：<b>照着游戏界面抄</b>。这一页就是抄的模板。</div>
+
+<h2 id="h-e4b880e38081">一、最想补的三张表，各要怎么抄</h2>
+<div class="tw"><table>
+<thead><tr><th>要补的东西</th><th>在游戏里打开哪里</th><th>抄什么</th></tr></thead>
+<tbody>
+<tr><td><b>珍宝点数</b>（附E 610 种材料）</td><td>建造 → 工坊 → 选材</td><td>每件材料下面那行「N 点/件」。一个截图能抄十几件，积少成多</td></tr>
+<tr><td><b>你自己的伙伴完成度</b></td><td>伙伴 → 列表 / 图鉴</td><td>名字 + 等级 + 是否闪光，一行一只</td></tr>
+<tr><td><b>营地进度</b></td><td>顶部时间栏 / 繁荣评级</td><td>第几天、几星、多少只伙伴在营</td></tr>
+</tbody></table></div>
+<div class="note">工坊选材页是<b>唯一</b>会显示点数的地方——宝可梦只看这一页的数字，别的攻略里出现的点数一律不信。</div>
+
+<h2 id="h-e4ba8ce38081">二、抄表模板（复制回去，一行一条）</h2>
+<p>格式随意，中文、冒号、顿号、Tab 都能认。比如：</p>
+<pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.8;background:var(--muted);border:1px solid var(--rule);border-radius:var(--r-sm);padding:12px">索财灵的硬币 5
+金光碎晶 12
+特性胶囊 7
+喷火龙进化石 10
+吐司面包 2
+
+第 121 天 · 营地 8★ · 在营 18 只
+妙蛙种子 lv.42
+烈咬陆鲨 lv.55 闪光</pre>
+
+<h2 id="h-e4b889e38081">三、粘进来，页面对一遍</h2>
+<textarea id="siPaste" class="codebox" placeholder="把上面那样的一行一条粘到这里"></textarea>
+<div class="bench" style="display:flex;gap:8px;margin-top:10px">
+  <button class="btn" id="siGo">识别</button>
+  <button class="btn ghost" id="siClear">清空</button>
+</div>
+<div class="out" id="siOut">粘进来点「识别」。</div>
+
+<h2 id="h-e59b9be38081">四、抄不到的东西，别硬猜</h2>
+<ul>
+<li><b>野生闪光率、闪光访客率</b>：游戏里任何界面都不显示。本站不给数字，只给「怎么提高机会」的做法（见 <a href="c11.html">第 11 章</a>）。</li>
+<li><b>访客权重</b>：营地的「野外名录」会显示当前的实际出现概率，那就以你界面上的为准，比任何攻略都准。</li>
+<li><b>工坊奖池单件权重</b>：只显示总件数（如 27 件），单件权重不显示——所以「抽多久能出某一件」只能估，本站不编。</li>
+</ul>
+
+<h2 id="h-e4ba94e38081">五、想更省事？去群里问</h2>
+<p>作者连 131 版更新档案都公开了，材料点数这类「玩家自己会测」的东西，多数时候直接问就有口径。QQ 群 <b>1135744926</b>，说明你是做免费 Wiki、非商业、会标版本号，基本都会给。</p>
+<div class="chapnav"><a href="a10.html">← 附J 数值自测</a><a href="c19.html">19 存档与换机 →</a></div></main>
+</div>
+<nav id="dock">
+  <a href="index.html"><b>🏠</b>首页</a>
+  <a href="a1.html"><b>📖</b>图鉴</a>
+  <a href="c21.html"><b>🧮</b>工具</a>
+  <a href="a2.html"><b>🗂</b>版本</a>
+  <a href="#" id="dockMenu"><b>☰</b>目录</a>
+</nav>
+<div id="scrim2"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
+<script src="assets/app.js"></script>
+
+<script src="assets/pokedex-data.js"></script><script src="assets/species-data.js"></script><script src="assets/moves-data.js"></script><script src="assets/save-import.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* ===== UI 升级补丁：首页快捷搜索、入口卡、可读性增强 ===== */
+
+/* 首页大搜索框 */
+.qs{position:relative;margin:18px 0 14px;max-width:640px}
+.qs input{width:100%;padding:14px 16px 14px 44px;font-size:15px;font-family:inherit;
+  border:2px solid var(--rule-strong);border-radius:var(--r-pill);background:var(--raised);color:var(--ink);
+  outline:none;transition:border-color .15s,box-shadow .15s}
+.qs input:focus{border-color:var(--cyan-line);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan-line) 18%,transparent)}
+.qs input::placeholder{color:var(--ink3)}
+.qs::before{content:"🔍";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+#qsRes{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;display:none;
+  background:var(--raised);border:1px solid var(--rule-strong);border-radius:var(--r);
+  box-shadow:0 12px 32px rgba(7,23,53,.16);overflow:hidden;max-height:60vh;overflow-y:auto}
+#qsRes.on{display:block}
+#qsRes a{display:flex;gap:10px;align-items:baseline;padding:10px 14px;text-decoration:none;
+  border-bottom:1px solid var(--rule)}
+#qsRes a:last-child{border-bottom:0}
+#qsRes a:hover{background:var(--dock-hover)}
+#qsRes .k{font-weight:700;color:var(--ink);white-space:nowrap;font-size:13.6px}
+#qsRes .s{font-size:12.2px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qsRes .empty{padding:14px;color:var(--ink3);font-size:13px}
+
+/* 入口卡：让「进入」按钮落到底部，整卡可点 */
+.spot{display:flex;flex-direction:column}
+.spot .go{margin-top:auto;align-self:flex-start}
+.spot p{margin-bottom:12px}
+
+/* 统计卡：数字更大更醒目 */
+.stats b{font-size:24px;letter-spacing:-.02em}
+.stats span{font-size:11.5px;color:var(--ink3)}
+
+/* 表格：让长表格在窄屏下也能读 */
+@media(max-width:720px){
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tw table{min-width:560px}
+}
+
+/* 章节导航：当前页高亮更明显 */
+#rail a.on,#drawer a.on{font-weight:700}
+#rail a.on .n,#drawer a.on .n{color:var(--cyan-ink)}
+
+/* 「一句话」类提示条统一配色 */
+.note{border-left-color:var(--cyan-line)}

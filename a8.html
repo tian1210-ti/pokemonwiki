@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#fffef9">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
 </head>
 <body data-page="a8">
 <div id="prog"></div>
@@ -28,8 +29,8 @@
 <div class="shell">
   <aside id="rail"></aside>
   <main>
-<h1 class="sec" id="a8"><span class="n">附H</span>道具图鉴（运行时读出）</h1>
-<div class="lead">145 件道具的原始数据：名称、英文名、分类、稀有度、来源渠道、完整中文说明。同样是从游戏内存里读出来的，不是照抄攻略。</div>
+<h1 class="sec" id="a8"><span class="n">附H</span>道具图鉴</h1>
+<div class="lead">145 件道具的完整资料：名称、英文名、分类、稀有度、怎么弄到手、以及在背包里显示的那句效果说明。逐条和游戏内说明对过，不是照抄攻略。</div>
 <div class="searchbox">
   <input id="itemQ" type="search" placeholder="搜道具名或说明，例如 薄荷 / PP / 膏药" autocomplete="off">
   <select id="itemCat" style="padding:9px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--raised);color:var(--ink);font-family:inherit"></select>
@@ -38,13 +39,15 @@
 <div id="itemBox"></div>
 <h2>数据里能看出的三件事</h2>
 <ol>
-<li><b>学习器占大头</b>：101 张招式学习器，每张都绑定了机器编号与招式，所以「哪张机器教哪招」可以精确查。</li>
+<li><b>学习器占大头</b>：101 张招式学习器，每张学习器都对应一个编号和一招，所以「第几号学习器教哪招」可以直接查。</li>
 <li><b>稀有度是分层的</b>：common / uncommon / rare / legendary 四档，膏药与 PP 极限提升剂属于最高一档。</li>
-<li><b>来源决定获取方式</b>：<code>machine</code> 是招式机、<code>workshop</code> 是工坊回礼、<code>ladder</code> 是天梯币兑换。同一件道具可能有多条来源。</li>
+<li><b>来源决定获取方式</b>：<b>招式学习器</b>就是招式机教的那几招、<b>工坊回礼</b>是投材料抽到的、<b>天梯</b>是用天梯币换的。同一件道具可能有多条来源。</li>
 </ol>
-<div class="note">这一页只包含「道具」表（145 件）。工坊的 610 种<b>材料</b>是另一张表，需要在游戏里打开工坊选材页才会加载进内存——那一页的点数表还没读到，附录 E 仍标「待更新」。</div>
+<div class="note">这一页只包含「道具」表（145 件）。工坊那 610 种<b>材料</b>是另一套清单：每件标着「几点/件」，只有在游戏里打开工坊选材页才看得到，所以附录 E 的点数表还是空的，看到一件补一件。</div>
 
-<div class="chapnav"><a href="a7.html">← 附G 道馆全阵容</a><a href="index.html">回首页 →</a></div>
+<h2>和学习器的关系</h2>
+<p>101 件招式学习器在这一页里显示为「招式学习器 0XX」，编号就是它教的第几号招式，<b>具体是哪一招、什么属性、威力多少</b>在 <a href="a9.html">附I 招式图鉴</a> 里按威力排序排好了；想反查「某只伙伴能学哪几招」直接进它的<a href="a1.html">伙伴详情页</a>。</p>
+<div class="chapnav"><a href="a7.html">← 附G 道馆全阵容</a><a href="a9.html">附I 招式图鉴 →</a></div>
   </main>
 </div>
 <nav id="dock">

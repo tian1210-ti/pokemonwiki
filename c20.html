@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#fffef9">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/toc.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
 </head>
 <body data-page="c20">
 <div id="prog"></div>
@@ -29,9 +31,13 @@
   <aside id="rail"></aside>
   <main>
 <h1 class="sec" id="c20"><span class="n">20</span>下载、流畅度与省电</h1>
+<nav id="pagetoc" aria-label="本页目录">
+  <div class="pt-h">本页目录 <span class="pt-n">5 节</span></div>
+  <ol><li><a href="#h-e4b88be8bdbd">下载是怎么安排的</a></li><li><a href="#h-e4b8bae4bb80">为什么不能下载下来离线玩</a></li><li><a href="#h-e5ae9ee69cba">实机性能（官方实测数据）</a></li><li><a href="#h-e6898be69cba">手机上的省电与省内存</a></li><li><a href="#h-e587a0e4b8aa">几个实用建议</a></li></ol>
+</nav>
 <div class="lead">第一次打开只需要下 13.5 MB 就能进营地，剩下的物种、道馆、音乐都是你真正用到时才下载，下过就缓存在本地，下次点开基本秒进。</div>
 
-<h2>下载是怎么安排的</h2>
+<h2 id="h-e4b88be8bdbd">下载是怎么安排的</h2>
 <ul>
 <li><strong>首包约 13.5 MB</strong>：只放启动必需的东西，进去就能开始玩。</li>
 <li><strong>完整游戏约 58 MB</strong>：其他内容（大量物种动画、道馆场地、背景音乐）拆成很多小份，用到了才拉。</li>
@@ -40,10 +46,10 @@
 <li><strong>下载有兜底</strong>：某一段卡住会自动换线路、重试；实在下不动会提示，而不是一直转圈。</li>
 </ul>
 
-<h2>为什么不能下载下来离线玩</h2>
+<h2 id="h-e4b8bae4bb80">为什么不能下载下来离线玩</h2>
 <div class="note">启动时会先做一次环境校验，需要当场拿到服务器的通行凭证，凭证对不上就不继续加载。所以内容能缓存、能加速，但把游戏整个扒下来离线跑是走不通的。这不是限制你，是作者防搬运的手段。</div>
 
-<h2>实机性能（官方实测数据）</h2>
+<h2 id="h-e5ae9ee69cba">实机性能（官方实测数据）</h2>
 <div class="tw"><table>
 <thead><tr><th>场景</th><th>优化了什么</th><th>结果</th></tr></thead>
 <tbody>
@@ -56,7 +62,7 @@
 <tr><td>高分屏</td><td>界面渲染倍率上限提到 2 倍</td><td>Retina 与 2K 屏字体不再发糊</td></tr>
 </tbody></table></div>
 
-<h2>手机上的省电与省内存</h2>
+<h2 id="h-e6898be69cba">手机上的省电与省内存</h2>
 <ul>
 <li>打开全屏管理页时，后台被遮住的地图会暂停绘制，视野外的部分直接不画，明显降温和省电。</li>
 <li>关掉道馆或天梯后，对战资源会在桌面保留约 3 分钟、手机约 1.5 分钟，再释放；反复进出不会重复下载。</li>
@@ -64,7 +70,7 @@
 <li>切换后台或锁屏时会先做一次急救保存，再释放内存。</li>
 </ul>
 
-<h2>几个实用建议</h2>
+<h2 id="h-e587a0e4b8aa">几个实用建议</h2>
 <ol>
 <li><strong>用系统浏览器，别用微信 / QQ 内置浏览器</strong>：内置浏览器更容易被系统回收，本地保存没那么稳。</li>
 <li><strong>横屏玩</strong>：手机横屏是专门重做过的双栏布局，实景视野能到 87%–90%。</li>

@@ -1,0 +1,47 @@
+/* ===== 本页目录（章节页 / 专题页 / 附录页顶部） ===== */
+
+#pagetoc{
+  margin:16px 0 20px;
+  border:1px solid var(--rule);
+  border-radius:var(--r);
+  background:var(--raised);
+  padding:12px 16px 14px;
+}
+#pagetoc .pt-h{
+  display:flex;align-items:baseline;gap:8px;
+  font-size:11.5px;letter-spacing:.1em;font-weight:700;
+  color:var(--ink3);text-transform:uppercase;
+  margin-bottom:8px;
+}
+#pagetoc .pt-n{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;
+  padding:1px 7px;border-radius:var(--r-pill);
+  background:var(--muted);color:var(--ink2);text-transform:none;
+}
+#pagetoc ol{
+  list-style:none;margin:0;padding:0;
+  columns:2;column-gap:28px;
+}
+#pagetoc li{margin:0 0 5px;break-inside:avoid}
+#pagetoc a{
+  display:block;
+  font-size:13.2px;line-height:1.55;
+  color:var(--ink2);text-decoration:none;
+  padding-left:14px;position:relative;
+  transition:color .12s;
+}
+#pagetoc a::before{
+  content:"";position:absolute;left:2px;top:.66em;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--rule-strong);opacity:.45;
+}
+#pagetoc a:hover{color:var(--cyan-ink)}
+#pagetoc a:hover::before{background:var(--cyan-line);opacity:1}
+
+@media(max-width:760px){
+  #pagetoc ol{columns:1}
+  #pagetoc{padding:10px 12px}
+}
+
+/* h2 锚点跳转留出顶栏空间（原站已设 scroll-padding，这里兜底） */
+h2[id]{scroll-margin-top:96px}

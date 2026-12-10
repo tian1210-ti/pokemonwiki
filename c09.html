@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#fffef9">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/toc.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
 </head>
 <body data-page="c09">
 <div id="prog"></div>
@@ -29,9 +31,13 @@
   <aside id="rail"></aside>
   <main>
 <h1 class="sec" id="c09"><span class="n">09</span>物流与工单</h1>
+<nav id="pagetoc" aria-label="本页目录">
+  <div class="pt-h">本页目录 <span class="pt-n">5 节</span></div>
+  <ol><li><a href="#h-e690ace8bf90">搬运规则</a></li><li><a href="#h-e4bc98e58588">优先级与作息</a></li><li><a href="#h-e7949fe4baa7">生产工单</a></li><li><a href="#h-e5be85e58a9e">待办与施工</a></li><li><a href="#h-e5b297e4bd8d">岗位与生活技能（界面原文）</a></li></ol>
+</nav>
 <div class="lead">大营地卡不卡，八成看物流：搬运是否顺路、箱子是否收得下、工单是否断料。这三件事理顺，三倍速就顺了。</div>
 
-<h2>搬运规则</h2>
+<h2 id="h-e690ace8bf90">搬运规则</h2>
 <ul>
 <li><strong>整批搬运</strong>：硬币这类背包道具单趟最多搬 200 份，会绕开只剩一格的满箱，顺路合并附近同类散料。</li>
 <li><strong>先算仓位再动身</strong>：伙伴会先筛出真正能收货的仓格，不会白跑一趟。</li>
@@ -39,10 +45,10 @@
 <li><strong>交易与战利品自动入仓</strong>：商人、旅行者与击退反派的收获，按仓库优先级与限定收纳规则优先入库；仓库满了才落到会面点或空地。</li>
 </ul>
 
-<h2>优先级与作息</h2>
+<h2 id="h-e4bc98e58588">优先级与作息</h2>
 <p>优先级界面会实时统计各岗位的在岗人数与缺岗提示，用四种颜色按三个时段涂排班。旧存档里没手动改过的伙伴，更新后会自动套用更合理的默认优先级；你亲手改过的设置不会被覆盖。</p>
 
-<h2>生产工单</h2>
+<h2 id="h-e7949fe4baa7">生产工单</h2>
 <ul>
 <li>生产总览会显示各产线实时战况，可按建筑原地筛选。</li>
 <li>工坊、炉灶、药草台、晒果架、榨汁机都有单行控制条：原地暂停、调优先级、加减批次、改库存目标。</li>
@@ -50,8 +56,12 @@
 <li>读档时会释放失效占用，材料与通道就绪后按原排班上工。</li>
 </ul>
 
-<h2>待办与施工</h2>
+<h2 id="h-e5be85e58a9e">待办与施工</h2>
 <p>施工、采掘这类指令会一直执行并保留进度；有新指令时才提醒，且只报新增数量。待办列表点按钮不会再把页面滚回顶部。</p>
+
+<h2 id="h-e5b297e4bd8d">岗位与生活技能（界面原文）</h2>
+<div class="tw"><table><thead><tr><th>规则</th><th>界面原文</th></tr></thead><tbody><tr><td style="font-size:13.4px;line-height:1.65">每个岗位都有&lt;b&gt;三条通行条件&lt;/b&gt;：属性对口 / 已学对应生活技能 / 物种适性，满足一条就能干</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">草、毒、地面或虫属性，或已学耕作技能，或对应物种适性</td></tr><tr><td style="font-size:13.4px;line-height:1.65">&lt;b&gt;生活技能要学&lt;/b&gt;：2 颗树果学一个</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">尚未学习生活技能，可消耗 2 颗树果学习。</td></tr><tr><td style="font-size:13.4px;line-height:1.65">通用岗位 3 个：&lt;b&gt;搬运 / 建造 / 采集&lt;/b&gt;，谁都能干</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">除通用岗位（搬运/建造/采集）外，可胜任的专业岗位：</td></tr><tr><td style="font-size:13.4px;line-height:1.65">&lt;b&gt;换技能会丢旧加成&lt;/b&gt;；换完不胜任某岗位会自动停用并退还材料</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">替换后将失去旧技能加成；若不再胜任某岗位将自动停用并退还材料。</td></tr><tr><td style="font-size:13.4px;line-height:1.65">「空闲」有两种原因要分清：一类是&lt;b&gt;岗位全关了&lt;/b&gt;，一类是&lt;b&gt;没活干或没原料&lt;/b&gt;</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">空闲：全部胜任岗位均已关闭（可在「工作」表开启）/ 空闲：当前胜任的岗位暂无待办任务或原料不足</td></tr><tr><td style="font-size:13.4px;line-height:1.65">点「派工」至少开 1 项岗位，伙伴才会开工</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">点「派工」开启至少 1 项岗位即可开工</td></tr><tr><td style="font-size:13.4px;line-height:1.65">高优先级&lt;b&gt;只在工作时段生效&lt;/b&gt;；指定了厨师，那口炉灶就归他专责</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">高优先级在工作时段生效；指定厨师后该炉灶由其专责。</td></tr><tr><td style="font-size:13.4px;line-height:1.65">&lt;b&gt;专业护理必须医疗岗&lt;/b&gt;；但拖离危险、送餐、保温、稳定伤员谁都能做</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">正式护理需医疗岗位。拖离危险、送餐、保温和稳定伤员可由普通伙伴完成。</td></tr><tr><td style="font-size:13.4px;line-height:1.65">能提前&lt;b&gt;看下一次变天&lt;/b&gt;并预先派工</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">开放变天前预先派工，提前应对风雨寒潮。</td></tr><tr><td style="font-size:13.4px;line-height:1.65">努力值可以设 6 项目标，伙伴会&lt;b&gt;自己跑去训练场挨个练满&lt;/b&gt;</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">自由分配 6 项努力值目标并自动前往训练场依次练满</td></tr><tr><td style="font-size:13.4px;line-height:1.65">「恢复派工」能结束休息状态，优先用&lt;b&gt;可达的空床&lt;/b&gt;</td><td style="font-size:12.6px;color:var(--ink3);line-height:1.6">优先使用可达空床。恢复派工可结束休息。</td></tr></tbody></table></div>
+<div class="note"><b>一句话</b>：派不动的伙伴，八成是这三种情况——岗位关了、没原料、或者它根本不胜任（属性不对、也没学技能）。点开对应设施能看到「岗位要求与可补位的伙伴」。</div>
 <div class="chapnav"><a href="c08.html">← 08 电力与工业</a><a href="c10.html">10 培养 →</a></div>
   </main>
 </div>

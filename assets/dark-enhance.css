@@ -1,0 +1,86 @@
+/* ===== 深色模式对比度增强 ===== */
+
+/* 主色阶：正文最亮，辅助信息逐级降低但仍保证可读 */
+[data-theme="dark"]{
+  --ink:#f0f2f6;        /* 正文：原 #e8e9ec → 更亮 */
+  --ink2:#c8ccd4;       /* 次级：原 #d6d9de → 略降但反差更稳 */
+  --ink3:#9aa2ad;       /* 注释：原 #b9bec6 → 降一档，避免和正文抢 */
+  --paper:#1b1c1f;      /* 底色略压暗，让卡片浮起来 */
+  --raised:#25272b;
+  --muted:#2e3035;
+  --rule:#3d4046;
+  --rule-strong:#5a5f68;
+  --acid:#c6ea5e;
+  --acid-soft:#333c22;
+  --cyan:#2a4a56;
+  --cyan-line:#4ab8d4;
+  --cyan-ink:#a8e2f0;
+  --dock-surface:#25272b;
+  --dock-edge:#5a5f68;
+  --dock-hover:#34373d;
+}
+
+/* 表格：深色下用分隔线而不是灰底，行间更清楚 */
+[data-theme="dark"] .tw{border-color:var(--rule-strong)}
+[data-theme="dark"] .tw table thead th{
+  background:var(--muted);
+  color:var(--ink);
+  border-bottom:1px solid var(--rule-strong);
+}
+[data-theme="dark"] .tw table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+[data-theme="dark"] .tw table td{border-color:var(--rule)}
+
+/* 引述块（.lead）：深色下用更亮的左边线 + 略深底色 */
+[data-theme="dark"] .lead{
+  background:rgba(74,184,212,.10);
+  border-left-color:var(--cyan-line);
+  color:var(--ink);
+}
+
+/* 提示块（.note） */
+[data-theme="dark"] .note{
+  background:rgba(198,234,94,.07);
+  color:var(--ink2);
+}
+
+/* 代码与行内等宽 */
+[data-theme="dark"] .note[style*="monospace"],
+[data-theme="dark"] pre,
+[data-theme="dark"] code{
+  background:var(--muted);
+  color:var(--ink);
+}
+
+/* 链接：深色下提亮，hover 再亮一档 */
+[data-theme="dark"] a{color:var(--cyan-ink)}
+[data-theme="dark"] a:hover{color:#d6f4fc}
+
+/* 侧边导航：当前项更醒目 */
+[data-theme="dark"] #rail a.on,
+[data-theme="dark"] #drawer a.on{
+  background:rgba(198,234,94,.12);
+  color:var(--ink);
+}
+
+/* 本页目录 */
+[data-theme="dark"] #pagetoc{background:var(--raised);border-color:var(--rule-strong)}
+[data-theme="dark"] #pagetoc a{color:var(--ink2)}
+[data-theme="dark"] #pagetoc a::before{background:var(--rule-strong);opacity:.9}
+
+/* 属性胶囊：深色下统一到中性底，避免低对比的浅色胶囊 */
+[data-theme="dark"] .tpill{background:var(--muted);color:var(--ink);border-color:var(--rule-strong)}
+[data-theme="dark"] .tpill.normal,[data-theme="dark"] .tpill.fire,[data-theme="dark"] .tpill.water,
+[data-theme="dark"] .tpill.electric,[data-theme="dark"] .tpill.grass,[data-theme="dark"] .tpill.ice,
+[data-theme="dark"] .tpill.fighting,[data-theme="dark"] .tpill.poison,[data-theme="dark"] .tpill.ground,
+[data-theme="dark"] .tpill.flying,[data-theme="dark"] .tpill.psychic,[data-theme="dark"] .tpill.bug,
+[data-theme="dark"] .tpill.rock,[data-theme="dark"] .tpill.ghost,[data-theme="dark"] .tpill.dragon,
+[data-theme="dark"] .tpill.dark,[data-theme="dark"] .tpill.steel,[data-theme="dark"] .tpill.fairy{
+  background:var(--muted);color:var(--ink);border-color:var(--rule-strong);
+}
+
+/* 卡片 hover 有反馈 */
+[data-theme="dark"] .card:hover,
+[data-theme="dark"] .spot:hover{border-color:var(--cyan-line)}
+
+/* kbd 键帽 */
+[data-theme="dark"] .spkeys kbd{background:var(--muted);border-color:var(--rule-strong);color:var(--ink)}

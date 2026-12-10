@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#fffef9">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/dark-enhance.css">
 </head>
 <body data-page="index">
 <div id="prog"></div>
@@ -29,24 +31,33 @@
   <aside id="rail"></aside>
   <main>
 <section class="hero">
-  <div class="kick">PLAYER HANDBOOK · v1.9.7</div>
-  <h1>宝可梦：开拓营地<br>开拓者手册 · 完整版</h1>
-  <p>从落地第一天怎么种地，到九地区道馆、晚间天梯与百层试炼塔，一本把机制、数值和取舍都讲清的手册。所有数字都标了来源版本。</p>
-  <div class="chips"><i>967 种宝可梦</i><i>719 招式</i><i>338 学习机</i><i>131 版更新</i><i>免注册即玩</i><i>附计算器</i></div>
+  <div class="kick">POKÉMON COLONY · 玩家手册 · 对应线上 v1.9.9</div>
+  <h1>宝可梦：开拓营地<br><mark>开拓者手册</mark></h1>
+  <p class="sub">967 只伙伴的招式、道馆出场与进化链 · 135 条游戏里写明过的机制规则 · 工坊点数、概率口径、存档机制<br><span>所有数字都标了来源，拿不到的明确标出来，不编。</span></p>
+
+  <div class="qs">
+    <input id="qsInput" type="search" placeholder="搜伙伴 / 招式 / 道具 / 机制…  例如：烈咬陆鲨、十万伏特、闪光率" autocomplete="off">
+    <div id="qsRes"></div>
+  </div>
+
+  <div class="chips"><i>967 只伙伴</i><i>967 个详情页</i><i>135 条机制</i><i>145 件道具</i><i>129 场道馆</i><i>131 版更新</i></div>
 </section>
 <div class="stats">
-  <div><b>18</b><span>在营名额</span></div>
-  <div><b>9 区</b><span>道馆与联盟</span></div>
-  <div><b>100 层</b><span>试炼高塔</span></div>
-  <div><b>13.5 MB</b><span>首次打开</span></div>
+  <div><b>967</b><span>伙伴详情页</span></div>
+  <div><b>268</b><span>完整图鉴档案</span></div>
+  <div><b>135</b><span>条机制规则</span></div>
+  <div><b>114</b><span>条特质加成</span></div>
 </div>
 
 
+<h1 class="sec" id="paths"><span class="n">入口</span>你想查什么？</h1>
 <div class="spot-grid">
-  <a class="spot hot" href="c11.html"><span class="badge">必看</span><span class="em">✨</span><b>闪光机制全解</b><p>三条获取路径、来访去重、点石成金 +5% 工效、22 条官方原文。</p><span class="go">进入 →</span></a>
-  <a class="spot hot" href="x2.html"><span class="badge">必看</span><span class="em">🐉</span><b>神兽机制</b><p>来的顺序由"已拥有"决定、席位与 24 小时宽限、14 种光环。</p><span class="go">进入 →</span></a>
-  <a class="spot" href="x1.html"><span class="em">⏳</span><b>存档 × 时间</b><p>回档会把整条时间线退回去：袭击倒计时、访客停留、每日次数。</p><span class="go">进入 →</span></a>
-  <a class="spot" href="a5.html"><span class="em">💎</span><b>珍宝点数</b><p>610 种材料、基础 8 / 进阶 16 / 稀有 28 点，逐条补录中。</p><span class="go">进入 →</span></a>
+  <a class="spot hot" href="a1.html"><span class="badge">最常用</span><span class="em">📖</span><b>查一只伙伴</b><p>967 只全在里面。点名字进详情页：能学什么招、在哪个道馆出场、怎么进化。</p><span class="go">打开伙伴索引 →</span></a>
+  <a class="spot hot" href="a12.html"><span class="badge">最容易被误导</span><span class="em">📐</span><b>查一条机制</b><p>闪光率 4%、每队神兽限 2 只、试炼塔每日 3 次——全是游戏里写明过的，附原文。</p><span class="go">打开机制速查 →</span></a>
+  <a class="spot" href="a10.html"><span class="em">🧪</span><b>自己算数值</b><p>用地震/冲浪/放电这类群攻反推对手攻防与速度，填数即出结果。</p><span class="go">打开数值自测 →</span></a>
+  <a class="spot" href="a9.html"><span class="em">⚔️</span><b>查一招式</b><p>101 张学习器的属性/威力/可学物种，配 325 个道馆招式编号。</p><span class="go">打开招式图鉴 →</span></a>
+  <a class="spot" href="a5.html"><span class="em">💎</span><b>工坊投料</b><p>点数怎么算、四档门槛 8/16/28/44，以及 11 件实读样本。</p><span class="go">打开珍宝图鉴 →</span></a>
+  <a class="spot" href="x3.html"><span class="badge">真相</span><span class="em">🎲</span><b>读档到底有没有用</b><p>存档里存着随机数状态，这就是「刷不出来」的原因。</p><span class="go">查看专题 →</span></a>
 </div>
 <div class="qr">
   <img src="assets/qq-group.jpg" alt="宝可梦开拓营地 QQ 群二维码">
@@ -57,7 +68,7 @@
 </div>
 <h1 class="sec" id="all"><span class="n">目录</span>全书页面</h1>
 <p>每一章一个独立页面，左上角菜单或底部导航随时切换；顶部搜索框可以搜全站。</p>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><a class="card" href="c01.html"><b>01 这是一款什么游戏</b><span>第 01 章</span></a><a class="card" href="c02.html"><b>02 开局三日</b><span>第 02 章</span></a><a class="card" href="c03.html"><b>03 操作与界面</b><span>第 03 章</span></a><a class="card" href="c04.html"><b>04 世界 · 天气 · 灾害</b><span>第 04 章</span></a><a class="card" href="c05.html"><b>05 建造与房间</b><span>第 05 章</span></a><a class="card" href="c06.html"><b>06 伙伴</b><span>第 06 章</span></a><a class="card" href="c07.html"><b>07 生存与口粮</b><span>第 07 章</span></a><a class="card" href="c08.html"><b>08 电力与工业</b><span>第 08 章</span></a><a class="card" href="c09.html"><b>09 物流与工单</b><span>第 09 章</span></a><a class="card" href="c10.html"><b>10 培养</b><span>第 10 章</span></a><a class="card" href="c11.html"><b>11 闪光与稀有伙伴</b><span>第 11 章</span></a><a class="card" href="c12.html"><b>12 对战规则</b><span>第 12 章</span></a><a class="card" href="c13.html"><b>13 九地区道馆</b><span>第 13 章</span></a><a class="card" href="c14.html"><b>14 PVP 三大玩法</b><span>第 14 章</span></a><a class="card" href="c15.html"><b>15 试炼高塔</b><span>第 15 章</span></a><a class="card" href="c16.html"><b>16 岛屿日常</b><span>第 16 章</span></a><a class="card" href="c17.html"><b>17 珍宝兑换</b><span>第 17 章</span></a><a class="card" href="c18.html"><b>18 图鉴与道具</b><span>第 18 章</span></a><a class="card" href="c19.html"><b>19 存档与换机</b><span>第 19 章</span></a><a class="card" href="c20.html"><b>20 下载与流畅度</b><span>第 20 章</span></a><a class="card" href="c21.html"><b>21 小工具</b><span>第 21 章</span></a><a class="card" href="x1.html"><b>专题 存档 × 时间</b><span>第 专题 章</span></a><a class="card" href="x2.html"><b>专题 神兽机制</b><span>第 专题 章</span></a><a class="card" href="a1.html"><b>附A 伙伴索引</b><span>附录</span></a><a class="card" href="a2.html"><b>附B 版本档案</b><span>附录</span></a><a class="card" href="a3.html"><b>附C 数值速查</b><span>附录</span></a><a class="card" href="a4.html"><b>附D 资料来源</b><span>附录</span></a><a class="card" href="a5.html"><b>附E 珍宝图鉴（待更新）</b><span>附录</span></a><a class="card" href="a6.html"><b>附F 概率总表</b><span>附录</span></a><a class="card" href="a7.html"><b>附G 道馆全阵容</b><span>附录</span></a><a class="card" href="a8.html"><b>附H 道具图鉴</b><span>附录</span></a></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><a class="card" href="c01.html"><b>01 这是一款什么游戏</b><span>玩法一句话讲清</span></a><a class="card" href="c02.html"><b>02 开局三日</b><span>前三天该做什么</span></a><a class="card" href="c03.html"><b>03 操作与界面</b><span>键位与双端布局</span></a><a class="card" href="c04.html"><b>04 世界 · 天气 · 灾害</b><span>昼夜四季与 12 种天气</span></a><a class="card" href="c05.html"><b>05 建造与房间</b><span>13×13 封顶规则</span></a><a class="card" href="c06.html"><b>06 伙伴</b><span>资料卡怎么读</span></a><a class="card" href="c07.html"><b>07 生存与口粮</b><span>口粮/燃料/净水阈值</span></a><a class="card" href="c08.html"><b>08 电力与工业</b><span>发电与耗电对照</span></a><a class="card" href="c09.html"><b>09 物流与工单</b><span>搬运、工单、岗位</span></a><a class="card" href="c10.html"><b>10 培养</b><span>努力值/招式/进化</span></a><a class="card" href="c11.html"><b>11 闪光与稀有伙伴</b><span>闪光全部规则</span></a><a class="card" href="c12.html"><b>12 对战规则</b><span>对战数值与机制</span></a><a class="card" href="c13.html"><b>13 九地区道馆</b><span>129 场对手阵容</span></a><a class="card" href="c14.html"><b>14 PVP 三大玩法</b><span>天梯与三势力</span></a><a class="card" href="c15.html"><b>15 试炼高塔</b><span>百层肉鸽</span></a><a class="card" href="c16.html"><b>16 岛屿日常</b><span>访客与随机事件</span></a><a class="card" href="c17.html"><b>17 珍宝兑换</b><span>投料与三选一</span></a><a class="card" href="c18.html"><b>18 图鉴与道具</b><span>道具与图鉴</span></a><a class="card" href="c19.html"><b>19 存档与换机</b><span>存档与换机</span></a><a class="card" href="c20.html"><b>20 下载与流畅度</b><span>流畅度与省电</span></a><a class="card" href="c21.html"><b>21 小工具</b><span>两个计算器</span></a><a class="card" href="x1.html"><b>专题 存档 × 时间</b><span>回档影响什么</span></a><a class="card" href="x2.html"><b>专题 神兽机制</b><span>席位与光环</span></a><a class="card" href="x3.html"><b>专题 营地排定</b><span>读档到底有用吗</span></a><a class="card" href="a1.html"><b>附A 伙伴索引</b><span>967 只，可点进详情</span></a><a class="card" href="a2.html"><b>附B 版本档案</b><span>430 条改动</span></a><a class="card" href="a3.html"><b>附C 数值速查</b><span>全书数字速查</span></a><a class="card" href="a4.html"><b>附D 资料来源</b><span>来源与可信度</span></a><a class="card" href="a5.html"><b>附E 珍宝图鉴</b><span>点数与四档门槛</span></a><a class="card" href="a6.html"><b>附F 概率总表</b><span>哪些有数值</span></a><a class="card" href="a7.html"><b>附G 道馆全阵容</b><span>含招式</span></a><a class="card" href="a8.html"><b>附H 道具图鉴</b><span>145 件</span></a><a class="card" href="a9.html"><b>附I 招式图鉴</b><span>101 张学习器</span></a><a class="card" href="a10.html"><b>附J 数值自测</b><span>群攻反推攻防</span></a><a class="card" href="a11.html"><b>附K 把营地整理成清单</b><span>抄表模板</span></a><a class="card" href="a12.html"><b>附L 游戏机制速查</b><span>135 条明文规则</span></a><a class="card" href="a13.html"><b>附M 特质与加成总表</b><span>114 条原文</span></a></div>
 <h2>关于这个站</h2>
 <div class="about">
   <p><b>这是我自己做的一个免费 Wiki</b>，不是官方，也不带任何广告、内购或赞助。整理的是《宝可梦：开拓营地》的机制与数值，方便新手少走弯路、老玩家查数。</p>
@@ -66,9 +77,10 @@
   <p style="margin-bottom:0;font-size:12.4px;color:var(--ink3)">发现错漏欢迎在群里说一声；宝可梦相关素材版权归任天堂 / Creatures / GAME FREAK / The Pokémon Company。</p>
 </div>
 <h2>怎么读</h2>
-<ul><li>第一次玩：按 02 → 03 → 05 → 06 → 07 的顺序看。</li><li>缺资源或卡产能：直接跳到 08 电力、09 物流。</li><li>打道馆或 PVP：12 对战规则 → 13 九地区道馆 → 14 PVP。</li><li>查东西：附A 伙伴索引（967 种中文名）、附B 版本档案、附C 数值速查。</li></ul>
-<div class="note">站点当前对应线上版本 <b>v1.9.8</b>。珍宝点数一节标了「待更新」：游戏内工坊界面显示每件材料的点数，逐步补录中。</div>
+<ul><li>第一次玩：按 02 → 03 → 05 → 06 → 07 的顺序看。</li><li>缺资源或卡产能：直接跳到 08 电力、09 物流。</li><li>打道馆或 PVP：12 对战规则 → 13 九地区道馆 → 14 PVP。</li><li>查东西：附A 伙伴索引（967 种中文名 → 每只都有详情页）、附B 版本档案、附C 数值速查、附I 招式图鉴。</li><li>想自己测数据：附J 数值自测（群攻反推攻防），或附K 存档导入（把营地实况整理出来）。</li></ul>
+<div class="note">站点当前对应线上版本 <b>v1.9.9</b>。珍宝点数一节标了「待更新」：游戏内工坊界面显示每件材料的点数，逐步补录中。</div>
   </main>
+<script src="assets/quicksearch.js"></script>
 </div>
 <nav id="dock">
   <a href="index.html"><b>🏠</b>首页</a>
